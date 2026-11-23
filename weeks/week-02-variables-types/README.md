@@ -5,6 +5,40 @@
 Tuần này bạn đặt tên cho dữ liệu, nhận input dạng text, chuyển kiểu có chủ đích
 và tạo output rõ bằng f-string.
 
+## Ví dụ bài nộp sinh viên được tách đúng vị trí
+
+[**Mẫu tích hợp có kiểm soát từ PR #251**](submissions/pr-251/README.md): lưu ba file bài làm nguyên gốc trong `submissions/pr-251/exercises/`, **không ghi đè các TODO giáo trình**, không chạy bài chưa tin cậy trong CI, và không coi đó là đáp án chuẩn. [Quy tắc thư mục bài nộp](submissions/README.md).
+
+## Bộ chấm Week 02 với test tách riêng
+
+**Sinh viên (chỉ cần Python):**
+
+```bash
+python weeks/week-02-variables-types/assessment/core-exercises/grader.py --student
+```
+
+Báo cáo HTML/JSON trong `assessment/core-exercises/reports/`. Nguồn test được tổ chức trong [`assessment/core-exercises/tests/`](assessment/core-exercises/tests/README.md), nhưng sinh viên không cần cài `pytest`. [Hướng dẫn tải và thực hành](assessment/core-exercises/START-HERE.md).
+
+## Bắt đầu hành trình tự luyện Week 02
+
+**[Tải và tự học theo hướng dẫn 5 bước](assessment/core-exercises/START-HERE.md)**. Hoàn thành 3 file `exercises/` gốc, rồi chạy:
+
+```bash
+python weeks/week-02-variables-types/assessment/core-exercises/student_journey.py --student
+```
+
+Mở báo cáo `.learner-output/week02-journey.html` trong trình duyệt để thấy ba chặng, tiến độ và gợi ý từ dễ đến cụ thể. Mọi đánh giá là **điểm tự luyện /10**, không phải điểm chính thức.
+
+## Chấm tự động đúng **ba bài tập gốc trong exercises/**
+
+**[Mở bộ chấm Week 02 theo TODO có sẵn](assessment/core-exercises/README.md)** — 3 file gốc, 10 TODO bắt buộc, tối đa 10 điểm **tự luyện**. Các mục `(Thử thách)`, `practice/` và `mini-project/` **không tính vào điểm bộ này**.
+
+```bash
+python weeks/week-02-variables-types/assessment/core-exercises/autograde_w02.py --student
+```
+
+Bộ tự kiểm `python -m assessment selfcheck --week 02` ở phần hướng dẫn khác **chỉ chạy lab `practice/starter/`**, không tính điểm này. Điểm tự luyện không thay rubric và đánh giá của giảng viên.
+
 ## Outcomes
 
 - dùng biến với tên `snake_case`;
