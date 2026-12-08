@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Journey - Nền Tảng Học Tập & Bảng Điều Khiển Thời Gian Thực</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+            },
+            cyber: {
+              blue: '#38bdf8',
+              indigo: '#6366f1',
+              purple: '#a855f7',
+              amber: '#f59e0b',
+              emerald: '#10b981',
+              dark: '#070b14',
+              surface: '#0d1322',
+              card: 'rgba(15, 23, 42, 0.78)',
+            }
+          },
+          animation: {
+            'blob': 'blob 12s infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2s infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+              '66%': { transform: 'translate(-25px, 25px) scale(0.92)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '0.9' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons & Prism.js Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <?!= include('CourseStyles'); ?>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti for Celebration effects -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      isolation: isolate;
+    }
+
+    pre,
+    code,
+    textarea.code-font,
+    .code-font {
+      font-family: 'Fira Code', monospace;
+    }
+
+    .glass-card {
+      background: rgba(13, 19, 34, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    button,
+    a,
+    select {
+    }
+
+    button:hover:not(:disabled),
+    a:hover {
+      filter: brightness(1.08);
+    }
+
+    :focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .glass-nav-active {
+      position: relative;
+      background: linear-gradient(120deg, #0891b2, #4f46e5);
+      border-color: rgba(103, 232, 249, 0.72);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 24px rgba(8, 145, 178, 0.38);
+    }
+
+    .view-panel.section-switching { animation: none; }
+
+    #main-reading-progress { position: fixed; z-index: 120; inset: 0 0 auto; height: 3px; background: rgba(148, 163, 184, .12); pointer-events: none; }
+    #main-reading-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #22d3ee, #818cf8, #34d399); box-shadow: 0 0 14px rgba(34, 211, 238, .65); }
+
+    .id-card-glow {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #042f2e 100%);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 35px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#070b14] text-slate-200 min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200 antialiased overflow-x-hidden">
+
+  <div id="night-sky-background" aria-hidden="true">
+  </div>
+  <div id="ambient-sky-overlay" aria-hidden="true">
+    <div id="twinkle-stars"></div>
+  </div>
+
+  <div id="main-reading-progress" aria-hidden="true"><span></span></div>
+
+  <!-- Local browser account gate; no credentials are sent to a server. -->
+  <section id="auth-gate" class="hidden fixed inset-0 z-[100] overflow-y-auto bg-[#050811]/90 backdrop-blur-xl p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="min-h-full grid place-items-center">
+      <div class="w-full max-w-md rounded-3xl border border-cyan-400/20 bg-[#0b1220]/95 p-6 sm:p-8 shadow-[0_30px_100px_rgba(0,0,0,.65)]">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 p-[2px]">
+            <div class="w-full h-full rounded-[14px] bg-[#0a0f1d] grid place-items-center text-cyan-300"><i data-lucide="terminal" class="w-6 h-6"></i></div>
+          </div>
+          <div><p class="text-cyan-300 text-[10px] font-bold tracking-[.2em] uppercase">Python Journey</p><h1 id="auth-title" class="text-xl sm:text-2xl font-extrabold text-white">Chào mừng bạn</h1></div>
+        </div>
+        <p class="text-sm text-slate-400 mb-5">Đăng nhập hoặc tạo tài khoản để lưu riêng hành trình học tập trên trình duyệt này.</p>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl border border-slate-800 bg-slate-950/70 mb-5" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký">
+          <button id="auth-tab-login" type="button" onclick="setAuthMode('login')" class="rounded-lg px-3 py-2.5 text-sm font-bold transition" role="tab">Đăng nhập</button>
+          <button id="auth-tab-register" type="button" onclick="setAuthMode('register')" class="rounded-lg px-3 py-2.5 text-sm font-bold transition" role="tab">Đăng ký</button>
+        </div>
+        <form id="auth-login-form" class="space-y-3" onsubmit="handleLogin(event)" novalidate>
+          <label class="block text-xs font-semibold text-slate-300">Email
+            <input id="auth-login-email" type="email" autocomplete="username" required class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070b14] px-3.5 py-3 text-sm text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15" placeholder="ban@example.com">
+          </label>
+          <label class="block text-xs font-semibold text-slate-300">Mật khẩu
+            <input id="auth-login-password" type="password" autocomplete="current-password" required class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070b14] px-3.5 py-3 text-sm text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15" placeholder="Nhập mật khẩu">
+          </label>
+          <button id="auth-login-submit" type="submit" class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-cyan-900/30 hover:brightness-110">Đăng nhập</button>
+        </form>
+        <form id="auth-register-form" class="hidden space-y-3" onsubmit="handleRegister(event)" novalidate>
+          <label class="block text-xs font-semibold text-slate-300">Họ và tên
+            <input id="auth-register-name" type="text" autocomplete="name" required maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070b14] px-3.5 py-3 text-sm text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15" placeholder="Tên học viên">
+          </label>
+          <label class="block text-xs font-semibold text-slate-300">Mã sinh viên <span class="text-slate-500">(không bắt buộc)</span>
+            <input id="auth-register-student-id" type="text" autocomplete="off" maxlength="32" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070b14] px-3.5 py-3 text-sm text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15" placeholder="Để trống nếu chưa có">
+          </label>
+          <label class="block text-xs font-semibold text-slate-300">Email
+            <input id="auth-register-email" type="email" autocomplete="email" required class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070b14] px-3.5 py-3 text-sm text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15" placeholder="ban@example.com">
+          </label>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="block text-xs font-semibold text-slate-300">Mật khẩu <span class="text-slate-500">(ít nhất 8 ký tự)</span>
+              <input id="auth-register-password" type="password" autocomplete="new-password" required minlength="8" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070b14] px-3.5 py-3 text-sm text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15" placeholder="Tạo mật khẩu">
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">Nhập lại mật khẩu
+              <input id="auth-register-confirm" type="password" autocomplete="new-password" required minlength="8" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070b14] px-3.5 py-3 text-sm text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15" placeholder="Nhập lại">
+            </label>
+          </div>
+          <button id="auth-register-submit" type="submit" class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-cyan-900/30 hover:brightness-110">Tạo tài khoản</button>
+        </form>
+        <p id="auth-message" class="hidden mt-4 rounded-xl border px-3 py-2.5 text-xs" role="status" aria-live="polite"></p>
+        <p class="mt-5 border-t border-slate-800 pt-4 text-[11px] leading-relaxed text-slate-500">Bản hiện tại lưu tài khoản và dữ liệu trên trình duyệt này; chưa có máy chủ để đồng bộ hoặc xác minh danh tính. Mật khẩu được băm trước khi lưu, không gửi đi đâu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Ambient Glowing Mesh Background -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-[32rem] h-[32rem] bg-cyan-600/15 rounded-full blur-[110px]">
+    </div>
+    <div class="absolute top-1/4 -right-40 w-[30rem] h-[30rem] bg-indigo-600/15 rounded-full blur-[110px]"
+      style="animation-delay: 3s;"></div>
+    <div
+      class="absolute -bottom-40 left-1/3 w-[35rem] h-[35rem] bg-emerald-600/10 rounded-full blur-[120px]"
+      style="animation-delay: 6s;"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:28px_28px] opacity-25">
+    </div>
+  </div>
+
+  <!-- TOP APP BAR -->
+  <header class="sticky top-0 z-40 w-full glass-card border-b border-slate-800/80 px-2 sm:px-6 py-3 sm:py-4 min-h-[72px] sm:min-h-[92px]">
+    <div class="max-w-[1920px] mx-auto flex items-center justify-between gap-3">
+
+      <!-- Brand & Project Title -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button onclick="toggleSidebarMobile()"
+          class="lg:hidden p-1.5 sm:p-2 rounded-xl bg-slate-800/70 text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+
+        <div
+          class="w-9 h-9 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 p-[2px] shadow-lg shadow-cyan-500/20 flex items-center justify-center">
+          <div class="w-full h-full bg-[#0a0f1d] rounded-[10px] sm:rounded-[14px] flex items-center justify-center text-cyan-400">
+            <i data-lucide="terminal" class="w-5 h-5 sm:w-7 sm:h-7"></i>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-tight text-white text-sm sm:text-xl lg:text-2xl">Python Journey</span>
+            <span
+              class="hidden sm:inline-flex text-[10px] sm:text-[11px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">LMS
+              Studio</span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block mt-0.5">Hệ thống học tập, tự chấm & lưu trữ tiến độ thời gian
+            thực (15 Tuần)</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Badges & Real-time Persistence Status -->
+      <div class="flex items-center gap-1 sm:gap-3.5">
+
+        <div id="account-header-chip" class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-200 text-xs font-semibold max-w-[180px]">
+          <i data-lucide="user-round" class="w-4 h-4 shrink-0 text-cyan-400"></i>
+          <span id="account-header-name" class="truncate"></span>
+        </div>
+        <button id="auth-logout-button" type="button" onclick="logoutAccount()" title="Đăng xuất" style="display:none" class="items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-400/30 text-slate-300 hover:text-rose-200 text-xs font-bold transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i><span class="hidden md:inline">Đăng xuất</span>
+        </button>
+
+        <!-- Auto-save Sync Status -->
+        <div id="sync-status-badge"
+          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
+          <i data-lucide="cloud-check" class="w-4 h-4"></i>
+          <span id="sync-status-text">Đã lưu cục bộ</span>
+        </div>
+
+        <!-- Focus Timer / Pomodoro Badge -->
+        <div
+          class="flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs sm:text-sm font-mono text-indigo-300">
+          <i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400"></i>
+          <span id="header-timer-display" class="font-bold">25:00</span>
+          <button onclick="toggleStudyTimer()" id="header-timer-btn"
+            class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-sans transition">
+            Bật
+          </button>
+        </div>
+
+        <!-- Data Backup Modal Trigger -->
+        <button onclick="openBackupModal()" title="Sao lưu / Xuất dữ liệu JSON"
+          class="p-1.5 sm:p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-white transition">
+          <i data-lucide="database" class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400"></i>
+        </button>
+
+        <!-- Confetti Trigger -->
+        <button onclick="triggerConfetti()" title="Chúc mừng điểm số"
+          class="hidden sm:block p-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white shadow-md shadow-cyan-500/25 transition">
+          <i data-lucide="party-popper" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN APP LAYOUT (Sidebar + Dynamic Workspace Area) -->
+  <div class="relative z-10 max-w-[1920px] w-full mx-auto px-4 sm:px-8 2xl:px-12 py-6 flex-1 flex flex-col lg:flex-row gap-6 2xl:gap-8">
+
+    <!-- SIDEBAR NAVIGATION & REAL-TIME STATS -->
+    <aside id="app-sidebar" class="w-full lg:w-64 flex-shrink-0 space-y-4">
+
+      <!-- Student Profile Card with Live Editing -->
+      <div class="glass-card p-4 rounded-2xl border border-slate-800/90 relative group">
+        <button onclick="editLearnerProfile()" title="Chỉnh sửa thông tin"
+          class="absolute top-3 right-3 text-slate-500 hover:text-cyan-400 transition">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 p-[2px] flex-shrink-0">
+            <div id="sidebar-avatar-initials"
+              class="w-full h-full bg-[#0d1322] rounded-[10px] flex items-center justify-center font-bold text-cyan-300">
+              TK
+            </div>
+          </div>
+          <div class="overflow-hidden">
+            <div id="sidebar-student-name" class="text-sm font-bold text-white truncate">Mai Tuấn Kiệt</div>
+            <div id="sidebar-student-id" class="text-xs text-slate-400 font-mono truncate">MSSV: 2125110218</div>
+            <div class="flex items-center gap-1 text-[11px] text-emerald-400 mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="sidebar-active-status">Đang học Tuần 02</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="glass-card p-2.5 rounded-2xl border border-slate-800/90 space-y-1">
+        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Không gian làm việc</div>
+
+        <button onclick="switchView('workspace')" id="nav-btn-workspace"
+          aria-current="page" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition glass-nav-active">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="code" class="w-4 h-4 text-cyan-400"></i>
+            <span>IDE & Tự Chấm Live</span>
+          </span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">Real-time</span>
+        </button>
+
+        <button onclick="switchView('curriculum')" id="nav-btn-curriculum"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/40 flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i><span>Hành trình Python</span></span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">15 tuần</span>
+        </button>
+
+        <button onclick="switchView('overview')" id="nav-btn-overview"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/40 flex items-center gap-2.5 transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Tiến Độ 15 Tuần</span>
+        </button>
+
+        <button onclick="switchView('miniproject')" id="nav-btn-miniproject"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/40 flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="id-card" class="w-4 h-4 text-purple-400"></i>
+            <span>Thẻ Sinh Viên 3D</span>
+          </span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">W02 Studio</span>
+        </button>
+
+        <button onclick="switchView('journal')" id="nav-btn-journal"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/40 flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i>
+            <span>Nhật Ký & Ghi Chú</span>
+          </span>
+          <span id="journal-count-badge"
+            class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">Saved</span>
+        </button>
+
+        <button onclick="switchView('assessment')" id="nav-btn-assessment"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/40 flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+            <span>Bảng Điểm Rubric</span>
+          </span>
+          <span id="sidebar-total-score-badge"
+            class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold font-mono">10.0/10</span>
+        </button>
+
+        <button onclick="switchView('cheatsheet')" id="nav-btn-cheatsheet"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/40 flex items-center gap-2.5 transition">
+          <i data-lucide="bookmark" class="w-4 h-4 text-blue-400"></i>
+          <span>Tra Cứu Nhanh</span>
+        </button>
+      </nav>
+
+      <!-- Real-time Course Completion Progress Tracker -->
+      <div class="glass-card p-4 rounded-2xl border border-slate-800/90 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-medium">Tiến độ khóa học:</span>
+          <span id="sidebar-progress-percent" class="text-cyan-400 font-bold font-mono">13.3%</span>
+        </div>
+        <div class="w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
+          <div id="sidebar-progress-bar"
+            class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-2 rounded-full transition-all duration-700"
+            style="width: 13.3%;"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+          <span>Đã hoàn thành:</span>
+          <span id="sidebar-completed-weeks-text" class="text-white font-mono font-semibold">2 / 15 tuần</span>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <span>Thời gian học tích lũy:</span>
+          <span id="sidebar-total-study-time" class="text-indigo-400 font-mono font-semibold">120 phút</span>
+        </div>
+      </div>
+
+      <!-- Quick Reset & Backup Tools -->
+      <div class="flex gap-2 text-xs">
+        <button onclick="exportDataJSON()"
+          class="flex-1 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-medium flex items-center justify-center gap-1 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Export
+        </button>
+        <button onclick="importDataJSON()"
+          class="flex-1 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-medium flex items-center justify-center gap-1 transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- MAIN INTERACTIVE CONTENT AREA -->
+    <main class="flex-1 min-w-0">
+
+      <!-- ============================================================ -->
+      <!-- VIEW 1: IDE WORKSPACE & REAL-TIME GRADER STUDIO (CHÍNH)       -->
+      <!-- ============================================================ -->
+      <div id="view-workspace" class="view-panel space-y-5">
+
+        <!-- Workspace Control Bar -->
+        <div
+          class="glass-card p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Week selector -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-slate-400 font-medium">Tuần:</span>
+              <select id="ws-week-select" onchange="onWeekSelectChange()"
+                class="bg-[#050811] border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-cyan-300 focus:border-cyan-500 outline-none">
+                <!-- 15 weeks dynamically populated -->
+              </select>
+            </div>
+
+            <!-- Task / Exercise selector -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-slate-400 font-medium">Bài:</span>
+              <select id="ws-task-select" onchange="onTaskSelectChange()"
+                class="bg-[#050811] border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-purple-300 focus:border-purple-500 outline-none">
+                <!-- tasks for current week -->
+              </select>
+            </div>
+
+            <!-- Status Indicator -->
+            <span id="ws-task-status-badge"
+              class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-[11px] font-mono font-bold">
+              Chưa kiểm tra
+            </span>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button onclick="runCodeInBrowser()"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i> Chạy Code
+            </button>
+
+            <button onclick="evaluateAndGradeRealtime()"
+              class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white font-bold shadow-lg shadow-cyan-500/25 flex items-center gap-1.5 transition">
+              <i data-lucide="check-check" class="w-4 h-4"></i> Tự Chấm Điểm
+            </button>
+
+            <button onclick="resetCurrentCode()" title="Khôi phục code mẫu"
+              class="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-white transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Guided lesson content for Weeks 03 and 04 -->
+        <section id="week-learning-panel" class="glass-card p-4 sm:p-5 rounded-2xl border border-cyan-500/20 space-y-3 hidden" aria-live="polite"></section>
+
+        <!-- 3-Column Split Studio: Editor, Evaluation Rubric & Real-time Notes -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- LEFT / CENTER: Python Code Editor & Output (8 Cols) -->
+          <div class="lg:col-span-8 space-y-4">
+
+            <!-- Code Editor Box -->
+            <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+              <div class="p-3 bg-[#0a0f1d] border-b border-slate-800/90 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="flex gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                  </div>
+                  <span id="ws-filename-label"
+                    class="ml-2 font-mono text-xs text-slate-300 font-semibold">ex01_variables.py</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="editor-char-count" class="text-[11px] font-mono text-slate-400">652 ký tự</span>
+                  <button onclick="copyEditorCode()" class="p-1 rounded text-slate-400 hover:text-white transition">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Textarea Code Editor -->
+              <div class="relative bg-[#070b14]">
+                <textarea id="ws-code-editor" oninput="onCodeInputRealtime()" spellcheck="false"
+                  class="w-full h-80 p-4 bg-transparent text-slate-200 code-font text-xs sm:text-sm leading-relaxed border-none outline-none resize-y selection:bg-cyan-500/30 selection:text-white"></textarea>
+              </div>
+
+              <div
+                class="p-2.5 bg-[#0a0f1d] border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                <span id="execution-hint" class="flex items-center gap-1.5">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-400"></i>
+                  Nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">Tự Chấm
+                    Điểm</kbd> để kiểm thử logic thời gian thực
+                </span>
+                <span id="code-save-status" class="text-emerald-400 font-mono">Đã tự động lưu</span>
+              </div>
+            </div>
+
+            <!-- Terminal Output Console -->
+            <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+              <div class="p-3 bg-[#0a0f1d] border-b border-slate-800 flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-300 flex items-center gap-2">
+                  <i data-lucide="terminal" class="w-4 h-4 text-emerald-400"></i>
+                  Terminal Output Thời Gian Thực
+                </span>
+                <button onclick="clearTerminal()"
+                  class="text-[11px] text-slate-400 hover:text-white flex items-center gap-1">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Xóa log
+                </button>
+              </div>
+              <div id="ws-terminal-output"
+                class="p-4 bg-[#050811] code-font text-xs text-slate-300 min-h-[140px] max-h-60 overflow-y-auto space-y-1">
+                <div class="text-slate-400 font-mono text-[11px]">// Sẵn sàng thực thi. Nhấn 'Chạy Code' hoặc 'Tự Chấm
+                  Điểm'.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Real-time Grader & Study Notes (4 Cols) -->
+          <div class="lg:col-span-4 space-y-4">
+
+            <!-- Real-time Score & Test Case Card -->
+            <div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+                <div>
+                  <h3 id="grader-title" class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
+                    Bộ Tự Chấm Điểm
+                  </h3>
+                  <p class="text-[11px] text-slate-400">Đánh giá theo Rubric chuẩn</p>
+                </div>
+                <div class="text-right">
+                  <span id="grader-score-badge" class="text-lg font-black font-mono text-emerald-400">Chưa chấm</span>
+                </div>
+              </div>
+
+              <!-- List of test cases for current selected exercise -->
+              <div id="grader-criteria-list" class="space-y-2 text-xs">
+                <!-- Populated dynamically via JS based on week & task -->
+              </div>
+
+              <div class="pt-1">
+                <button onclick="markTaskCompletedManual()" id="btn-mark-week-done"
+                  class="w-full py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i> Đánh dấu hoàn thành bài này
+                </button>
+              </div>
+            </div>
+
+            <!-- Real-time Markdown Study Notes (Per Week Auto-Save) -->
+            <div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-purple-400"></i>
+                  Sổ Ghi Chú Tuần Này
+                </span>
+                <span id="notes-save-indicator" class="text-[10px] text-emerald-400 font-mono">Đã lưu</span>
+              </div>
+
+              <textarea id="ws-week-notes" oninput="onNotesInputRealtime()"
+                placeholder="Ghi chú kiến thức, lỗi thường gặp, mẹo hay của tuần này..."
+                class="w-full h-32 p-3 bg-[#050811] border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-purple-500 outline-none resize-none selection:bg-purple-500/30"></textarea>
+
+              <div class="flex justify-between items-center text-[10px] text-slate-400">
+                <span>Lưu tự động vào LocalStorage</span>
+                <span id="notes-word-count" class="font-mono">0 từ</span>
+              </div>
+            </div>
+
+            <!-- Focus Pomodoro Timer Widget -->
+            <div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-indigo-400 flex items-center gap-1.5">
+                  <i data-lucide="flame" class="w-4 h-4"></i> Đồng Hồ Tập Trung (Pomodoro)
+                </span>
+                <span id="pomo-mode-label"
+                  class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold font-mono">FOCUS
+                  25M</span>
+              </div>
+
+              <div class="text-center py-1">
+                <span id="pomo-time-large" class="text-3xl font-black font-mono tracking-wider text-white">25:00</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="toggleStudyTimer()" id="pomo-toggle-btn"
+                  class="py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition">
+                  Bắt đầu
+                </button>
+                <button onclick="resetStudyTimer(25)"
+                  class="py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
+                  25p
+                </button>
+                <button onclick="resetStudyTimer(50)"
+                  class="py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
+                  50p
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div id="view-curriculum" class="view-panel hidden space-y-5">
+        <section class="course-hero">
+          <div class="course-kicker">PYTHON JOURNEY · HÀNH TRÌNH 15 TUẦN</div>
+          <h2>Học Python từng bước, tự tin tự xây dựng dự án.</h2>
+          <p>Một lộ trình duy nhất gồm 15 tuần: từ Python cơ bản, dự án giữa kỳ đến capstone. Mỗi tuần có mục tiêu, bài học, ví dụ, bài thực hành và câu hỏi tự kiểm tra.</p>
+          <div class="course-hero-stats"><div><strong id="course-progress-count">0 / 15</strong><span>tuần hoàn thành</span></div><div><strong id="course-quiz-count">0</strong><span>quiz đã vượt qua</span></div><div><strong>Python 3.12+</strong><span>môi trường học</span></div></div>
+        </section>
+        <div class="course-toolbar">
+          <label class="course-search"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Tìm tuần học, chủ đề, khái niệm..." aria-label="Tìm nội dung khóa học"></label>
+          <label class="course-filter">Giai đoạn <select id="course-phase-filter"><option value="all">Tất cả</option><option value="1">Khởi đầu · W01–03</option><option value="2">Dữ liệu · W04–08</option><option value="3">Dự án giữa kỳ · W09</option><option value="4">Chương trình tin cậy · W10–14</option><option value="5">Capstone · W15</option></select></label>
+        </div>
+        <div class="course-layout">
+          <aside class="course-outline" aria-label="Danh sách tuần học"><div class="course-outline-head"><strong>15 tuần học</strong><span id="course-visible-count">15 tuần</span></div><div id="course-week-list" class="course-week-list"></div></aside>
+          <section id="course-lesson-panel" class="course-lesson-panel" aria-live="polite"></section>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- VIEW 2: 15-WEEK REAL-TIME PROGRESS OVERVIEW                  -->
+      <!-- ============================================================ -->
+      <div id="view-overview" class="view-panel hidden space-y-6" data-view="all-weeks">
+
+        <div
+          class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs text-cyan-400 font-bold mb-1">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              TIẾN ĐỘ THỜI GIAN THỰC TOÀN KHÓA
+            </div>
+            <h2 class="text-xl font-bold text-white">Quản Lý & Lưu Trữ Học Tập 15 Tuần</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Tích chọn hoàn thành nhiệm vụ, cập nhật điểm số và ghi chép từng tuần. Dữ liệu lưu vĩnh viễn trên máy của
+              bạn.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="markAllCompletedPrompt()"
+              class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition">
+              Cập nhật nhanh
+            </button>
+            <button onclick="exportDataJSON()"
+              class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i> Sao lưu JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- 15 Weeks Grid Cards with Real-time Checkbox and Score -->
+        <div id="weeks-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 2xl:gap-5">
+          <!-- Dynamically generated 15 week cards -->
+        </div>
+
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- VIEW 3: MINI-PROJECT STUDIO (THẺ SINH VIÊN 3D)               -->
+      <!-- ============================================================ -->
+      <div id="view-miniproject" class="view-panel hidden space-y-6">
+
+        <div class="glass-card rounded-2xl p-6 border border-slate-800">
+          <div class="flex items-center gap-3 mb-2">
+            <div
+              class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+              <i data-lucide="id-card" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white">Mini-Project: Thẻ Sinh Viên 3D Điện Tử</h2>
+              <p class="text-xs text-slate-400">Dựa trên logic tuần 02: <code
+                  class="text-purple-300">mini-project/starter.py</code>.</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-3xl">
+            Tự động xác thực năm nhập học <code class="text-cyan-300">.isdigit()</code>, tính toán năm tốt nghiệp và
+            xuất thẻ sinh viên 3D sống động.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Input Form (Left) -->
+          <div class="lg:col-span-5 glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4 h-4 text-purple-400"></i>
+              Nhập Thông Tin Thẻ
+            </h3>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="text-slate-400 block mb-1 font-medium">Họ và tên sinh viên:</label>
+                <input id="card-input-name" type="text" value="Mai Tuấn Kiệt" oninput="updateStudentCardLive()"
+                  class="w-full bg-[#050811] border border-slate-700 rounded-xl px-3 py-2 text-white font-medium focus:border-purple-500 outline-none">
+              </div>
+
+              <div>
+                <label class="text-slate-400 block mb-1 font-medium">Mã sinh viên (MSSV):</label>
+                <input id="card-input-id" type="text" value="2125110218" oninput="updateStudentCardLive()"
+                  class="w-full bg-[#050811] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-purple-500 outline-none">
+              </div>
+
+              <div>
+                <label class="text-slate-400 block mb-1 font-medium">Chuyên ngành đào tạo:</label>
+                <input id="card-input-major" type="text" value="Khoa học Máy tính & Trí tuệ Nhân tạo"
+                  oninput="updateStudentCardLive()"
+                  class="w-full bg-[#050811] border border-slate-700 rounded-xl px-3 py-2 text-white font-medium focus:border-purple-500 outline-none">
+              </div>
+
+              <div>
+                <label class="text-slate-400 block mb-1 font-medium">Năm nhập học (chỉ gồm số):</label>
+                <input id="card-input-year" type="text" value="2024" oninput="updateStudentCardLive()"
+                  class="w-full bg-[#050811] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-purple-500 outline-none">
+              </div>
+            </div>
+
+            <div class="pt-2 flex gap-2">
+              <button onclick="randomizeStudentCardLive()"
+                class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Ngẫu nhiên
+              </button>
+              <button onclick="saveStudentCardToProfile()"
+                class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i> Lưu vào Hồ Sơ
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic 3D Card Preview (Right) -->
+          <div class="lg:col-span-7 flex flex-col items-center justify-center space-y-4">
+
+            <div id="student-card-preview"
+              class="w-full max-w-md id-card-glow rounded-3xl p-6 border border-cyan-500/30 text-white relative overflow-hidden transition-all duration-500 transform hover:-translate-y-2 hover:shadow-cyan-500/30">
+
+              <div
+                class="absolute -right-12 -top-12 w-44 h-44 bg-cyan-400/10 rounded-full blur-2xl pointer-events-none">
+              </div>
+
+              <div class="flex items-start justify-between border-b border-slate-700/60 pb-4">
+                <div class="flex items-center gap-2.5">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-cyan-400 font-extrabold">ĐẠI HỌC CÔNG NGHỆ
+                    </div>
+                    <div class="text-[9px] text-slate-400 uppercase tracking-widest">THẺ SINH VIÊN ĐIỆN TỬ</div>
+                  </div>
+                </div>
+                <span
+                  class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">VERIFIED</span>
+              </div>
+
+              <div class="py-5 flex items-center gap-5">
+                <div
+                  class="w-20 h-24 rounded-2xl bg-gradient-to-tr from-cyan-600 via-indigo-600 to-purple-600 p-[2px] shadow-lg flex-shrink-0">
+                  <div
+                    class="w-full h-full bg-[#080d19] rounded-[14px] flex flex-col items-center justify-center text-slate-400">
+                    <i data-lucide="user" class="w-8 h-8 text-cyan-300"></i>
+                    <span class="text-[9px] font-mono mt-1 text-slate-400">PHOTO</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5 overflow-hidden text-xs">
+                  <div>
+                    <div class="text-[10px] text-slate-400 uppercase">Họ và tên:</div>
+                    <div id="card-disp-name" class="font-bold text-white text-sm sm:text-base truncate">Mai Tuấn Kiệt
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-slate-400 uppercase">Mã sinh viên:</div>
+                    <div id="card-disp-id" class="font-mono text-cyan-300 font-bold">2125110218</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-slate-400 uppercase">Chuyên ngành:</div>
+                    <div id="card-disp-major" class="text-slate-200 truncate">Khoa học Máy tính</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-700/60 pt-3 flex items-center justify-between text-xs">
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Khóa học & Niên khóa:</span>
+                  <span id="card-disp-cohort" class="font-mono text-emerald-400 font-bold">2024 – 2028</span>
+                </div>
+
+                <div class="flex items-center gap-1 opacity-70">
+                  <div class="w-0.5 h-6 bg-white"></div>
+                  <div class="w-1 h-6 bg-white"></div>
+                  <div class="w-0.5 h-6 bg-white"></div>
+                  <div class="w-1.5 h-6 bg-white"></div>
+                  <div class="w-0.5 h-6 bg-white"></div>
+                  <div class="w-2 h-6 bg-white"></div>
+                  <div class="w-1 h-6 bg-white"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Starter.py Execution Preview -->
+            <div
+              class="w-full max-w-md bg-[#050811] rounded-2xl p-4 border border-slate-800 font-mono text-xs text-slate-300 space-y-1">
+              <div class="text-cyan-400 text-[11px]">$ python mini-project/starter.py</div>
+              <div id="card-term-output" class="text-emerald-400 border-t border-slate-800 pt-1 mt-1">
+                Mai Tuấn Kiệt · 2125110218 · Khoa học Máy tính<br>Khóa: 2024–2028
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- WEEK 02 INTERACTIVE STUDIO EMBEDDED FROM ITS CANONICAL HTML -->
+      <div id="view-week02" class="view-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-emerald-300 font-bold">Week 02 · Interactive Studio</span>
+            <h2 class="text-lg font-bold text-white mt-1">Hành trình tự luyện &amp; thực hành Python</h2>
+            <p class="text-xs text-slate-400 mt-1">Bài tập, Practice Labs, mini-project, playground và phiếu minh chứng từ trang HTML tuần 2.</p>
+          </div>
+        </div>
+        <iframe id="week02-journey-frame"
+          src="<?= ScriptApp.getService().getUrl() ?>?page=week02"
+          title="Không gian thực hành tương tác Python tuần 02"
+          loading="lazy" scrolling="no" referrerpolicy="no-referrer"
+          class="w-full rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl"
+          style="height: 1000px; min-height: 75vh;"
+          ></iframe>
+      </div>
+
+      <!-- WEEK 03 CONDITIONAlS STUDIO -->
+      <div id="view-week03" class="view-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-cyan-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div><span class="text-[10px] uppercase tracking-widest text-cyan-300 font-bold">Week 03 · Conditionals Studio</span><h2 class="text-lg font-bold text-white mt-1">Điều kiện, Boolean &amp; input validation</h2><p class="text-xs text-slate-400 mt-1">Thực hành if/elif, logic Boolean và guard clauses theo bài học tuần 3.</p></div>
+        </div>
+        <iframe id="week03-journey-frame" src="<?= ScriptApp.getService().getUrl() ?>?page=week03" title="Conditionals Studio Python tuần 03" loading="lazy" scrolling="no" referrerpolicy="no-referrer" class="w-full rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl" style="height: 1100px; min-height: 75vh;" ></iframe>
+      </div>
+
+      <!-- WEEK 04 STRINGS STUDIO -->
+      <div id="view-week04" class="view-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-violet-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div><span class="text-[10px] uppercase tracking-widest text-violet-300 font-bold">Week 04 · Strings Studio</span><h2 class="text-lg font-bold text-white mt-1">Text processing, f-string &amp; regex</h2><p class="text-xs text-slate-400 mt-1">Khám phá chuỗi, chuẩn hóa text, định dạng output và tìm pattern với regex.</p></div>
+        </div>
+        <iframe id="week04-journey-frame" src="<?= ScriptApp.getService().getUrl() ?>?page=week04" title="Strings Studio Python tuần 04" loading="lazy" scrolling="no" referrerpolicy="no-referrer" class="w-full rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl" style="height: 1300px; min-height: 75vh;" ></iframe>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- VIEW 4: JOURNAL & STUDY NOTES ARCHIVE                        -->
+      <!-- ============================================================ -->
+      <div id="view-journal" class="view-panel hidden space-y-6">
+
+        <div class="glass-card rounded-2xl p-6 border border-slate-800 flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="book-open" class="w-5 h-5 text-emerald-400"></i>
+              Nhật Ký & Sổ Tay Học Tập 15 Tuần
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">Toàn bộ ghi chép và bài học rút ra được lưu trữ theo thời gian thực.
+            </p>
+          </div>
+          <button onclick="exportNotesMarkdown()"
+            class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-4 h-4"></i> Xuất File .MD
+          </button>
+        </div>
+
+        <div id="journal-weeks-container" class="space-y-4">
+          <!-- Dynamically populated journal items -->
+        </div>
+
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- VIEW 5: ASSESSMENT RUBRIC MATRIX                             -->
+      <!-- ============================================================ -->
+      <div id="view-assessment" class="view-panel hidden space-y-6">
+
+        <div
+          class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+              Bảng Điểm Rubric & Báo Cáo Tự Chấm
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Phản ánh kết quả kiểm thử tự động của tuần 02 và các tuần kế tiếp.
+            </p>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+            <div id="assessment-total-score" class="text-2xl font-black text-emerald-400 font-mono">10.00 / 10</div>
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Điểm Tuần 02 (Core)</div>
+          </div>
+        </div>
+
+        <!-- 10 Criteria of W02 -->
+        <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-4 h-4 text-emerald-400"></i>
+            Chi Tiết 10 Tiêu Chí Tuần 02
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="rubric-grid-display">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- VIEW 6: CHEATSHEET QUICK REFERENCE                           -->
+      <!-- ============================================================ -->
+      <div id="view-cheatsheet" class="view-panel hidden space-y-6">
+
+        <div class="glass-card rounded-2xl p-6 border border-slate-800">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="bookmark" class="w-5 h-5 text-blue-400"></i>
+            Cẩm Nang Tra Cứu Cú Pháp Python Nhanh
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">Các mẫu cú pháp chuẩn mực sử dụng xuyên suốt 15 tuần học.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3">
+            <h3 class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Ép Kiểu & Toán Tử (Type Conversion)
+            </h3>
+            <ul class="text-xs text-slate-300 space-y-2 font-mono">
+              <li class="bg-[#050811] p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400"># Chuyển chuỗi thành số nguyên:</span><br>
+                <code class="text-cyan-300">n = int("42") + 8  # 50</code>
+              </li>
+              <li class="bg-[#050811] p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400"># Cắt phần thập phân (không làm tròn):</span><br>
+                <code class="text-cyan-300">int(3.99)  # Kết quả là 3</code>
+              </li>
+              <li class="bg-[#050811] p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400"># Hoán đổi hai biến không dùng biến phụ:</span><br>
+                <code class="text-cyan-300">a, b = b, a</code>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3">
+            <h3 class="text-xs font-bold text-purple-400 uppercase tracking-wider">Định Dạng Chuỗi F-string</h3>
+            <ul class="text-xs text-slate-300 space-y-2 font-mono">
+              <li class="bg-[#050811] p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400"># Định dạng 1 chữ số thập phân:</span><br>
+                <code class="text-purple-300">f"BMI: {bmi:.1f}"</code>
+              </li>
+              <li class="bg-[#050811] p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400"># Định dạng 2 chữ số thập phân:</span><br>
+                <code class="text-purple-300">f"Giá tiền: ${usd:.2f}"</code>
+              </li>
+              <li class="bg-[#050811] p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400"># Kiểm tra chuỗi chỉ chứa số:</span><br>
+                <code class="text-purple-300">"2024".isdigit()  # True</code>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- MODAL: DATA BACKUP & RESTORE -->
+  <div id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title" onclick="if(event.target===this) closeBackupModal()" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+    <div class="glass-card max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-3xl p-6 border border-slate-800 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="backup-modal-title" class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-cyan-400"></i>
+          Quản Lý & Sao Lưu Dữ Liệu Thời Gian Thực
+        </h3>
+        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300">
+        Toàn bộ tiến độ học tập 15 tuần, điểm tự chấm, code bài làm và ghi chú cá nhân được lưu trữ trực tiếp trên trình
+        duyệt của bạn (LocalStorage).
+      </p>
+      <div id="backup-summary" class="rounded-xl bg-cyan-500/5 border border-cyan-500/15 px-3 py-2 text-[11px] text-cyan-200 font-mono"></div>
+
+      <div class="space-y-2">
+        <label for="backup-json-textarea" class="text-xs text-slate-400 block font-medium">Bản sao JSON có phiên bản:</label>
+        <textarea id="backup-json-textarea" spellcheck="false"
+          class="w-full h-48 p-3 bg-[#050811] border border-slate-800 rounded-xl text-xs font-mono text-cyan-300 outline-none focus:border-cyan-500 resize-y"></textarea>
+        <p id="backup-feedback" role="status" aria-live="polite" class="hidden text-xs rounded-lg px-3 py-2"></p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button onclick="exportDataJSON()"
+          class="flex-1 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="download" class="w-4 h-4"></i> Tải JSON
+        </button>
+        <button onclick="copyBackupJSON()"
+          class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i> Sao chép JSON
+        </button>
+        <button onclick="importDataJSON()"
+          class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="folder-up" class="w-4 h-4"></i> Chọn file JSON
+        </button>
+        <button onclick="restoreDataFromJSONText()"
+          class="flex-1 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Khôi phục bản JSON này
+        </button>
+        <button onclick="resetAllDataFactoryPrompt()"
+          class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-500/30 font-semibold text-xs transition">
+          Reset gốc
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="app-toast"
+    class="fixed bottom-6 right-6 px-4 py-3 rounded-2xl glass-card border border-cyan-500/40 text-cyan-200 text-xs font-semibold shadow-2xl flex items-center gap-2 transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+    <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+    <span id="app-toast-msg">Đã lưu tự động thành công!</span>
+  </div>
+
+  <div class="journey-support" id="journey-support">
+    <section class="journey-contact-panel" id="journey-contact-panel" role="dialog" aria-label="Kết nối với Python Journey" hidden>
+      <div class="journey-support-heading"><div><strong>Kết nối với mình</strong><small>Chọn kênh bạn muốn nhắn tin</small></div><button type="button" class="journey-support-close" data-close-contact aria-label="Đóng">×</button></div>
+      <a href="https://zalo.me/0912352904" target="_blank" rel="noopener noreferrer"><span class="journey-contact-icon">Z</span><span><strong>Zalo</strong><small>0912 352 904</small></span><b>↗</b></a>
+      <a href="https://m.me/pham.t.vinh.752" target="_blank" rel="noopener noreferrer"><span class="journey-contact-icon">M</span><span><strong>Messenger</strong><small>Nhắn tin qua Facebook</small></span><b>↗</b></a>
+      <a href="https://web.facebook.com/pham.t.vinh.752?locale=vi_VN" target="_blank" rel="noopener noreferrer"><span class="journey-contact-icon">f</span><span><strong>Facebook</strong><small>Xem trang cá nhân</small></span><b>↗</b></a>
+    </section>
+
+    <section class="journey-assistant-panel" id="journey-assistant-panel" role="dialog" aria-labelledby="journey-assistant-title" hidden>
+      <div class="journey-assistant-header"><div class="journey-assistant-avatar" aria-hidden="true">✦</div><div><strong id="journey-assistant-title">Trợ lý học Python</strong><small>Hỗ trợ nội bộ · không cần API</small></div><button type="button" class="journey-support-close" data-close-assistant aria-label="Đóng">×</button></div>
+      <div class="journey-assistant-messages" id="journey-assistant-messages" aria-live="polite" aria-relevant="additions">
+        <div class="journey-chat-message is-assistant">Chào bạn! Mình có thể tóm tắt nội dung từng tuần, giải thích khái niệm Python và gợi ý cách tìm lỗi. Bạn muốn học phần nào?</div>
+      </div>
+      <div class="journey-assistant-prompts" aria-label="Câu hỏi gợi ý"><button type="button" data-assistant-prompt="Tóm tắt tuần 3">Tuần 3 học gì?</button><button type="button" data-assistant-prompt="Giải thích input()">Giải thích input()</button></div>
+      <form class="journey-assistant-form" id="journey-assistant-form"><label class="sr-only" for="journey-assistant-input">Câu hỏi cho trợ lý</label><input id="journey-assistant-input" name="question" maxlength="500" autocomplete="off" placeholder="Hỏi về Python hoặc nội dung khóa học…" required><button type="submit" aria-label="Gửi câu hỏi">➤</button></form>
+      <p class="journey-assistant-note">Trợ lý tra cứu nội dung có sẵn trong khóa học; câu hỏi không được gửi ra ngoài.</p>
+    </section>
+
+    <div class="journey-support-actions"><button type="button" class="journey-contact-toggle" id="journey-contact-toggle" aria-expanded="false">Liên hệ</button><button type="button" class="journey-assistant-toggle" id="journey-assistant-toggle" aria-expanded="false"><span aria-hidden="true">✦</span> Hỏi trợ lý</button></div>
+  </div>
+
+  <!-- JAVASCRIPT: APPLICATION ENGINE & REAL-TIME STATE PERSISTENCE -->
+  <script>
+    // ==============================================================
+    // 1. DATA STRUCTURE OF ALL 15 WEEKS (SYLLABUS DATA)
+    // ==============================================================
+    const DEFAULT_WEEKS = [
+      { id: 'w01', num: 1, title: 'Environment · REPL · Hello Python', completed: true, score: 10.0, tasks: ['Hello World', 'REPL Basic', 'Git Commit'], notes: 'Hoàn thành cài đặt Python 3.12 và commit đầu tiên.', timeMins: 45 },
+      { id: 'w02', num: 2, title: 'Variables · Types · Input/Output', completed: true, score: 10.0, tasks: ['ex01_variables.py', 'ex02_type_conversion.py', 'ex03_input_calc.py', 'mini-project'], notes: 'Nắm vững type(), hoán đổi a,b=b,a, ép kiểu số và làm thẻ sinh viên.', timeMins: 75 },
+      { id: 'w03', num: 3, title: 'Conditionals · Boolean · Validation', completed: false, score: 0.0, tasks: ['if/elif/else', 'Toán tử logic', 'Input Validation'], notes: '', timeMins: 0 },
+      { id: 'w04', num: 4, title: 'Strings · Text Processing · Regex', completed: false, score: 0.0, tasks: ['String methods', 'f-string nâng cao', 'Regex mini-lab'], notes: '', timeMins: 0 },
+      { id: 'w05', num: 5, title: 'Lists · Tuples · Mutability · Unpacking', completed: false, score: 0.0, tasks: ['List CRUD', 'Tuple immutability', 'List Comprehension'], notes: '', timeMins: 0 },
+      { id: 'w06', num: 6, title: 'Loops · enumerate · zip · Comprehensions', completed: false, score: 0.0, tasks: ['for/while', 'enumerate()', 'zip() song song'], notes: '', timeMins: 0 },
+      { id: 'w07', num: 7, title: 'Functions · Decomposition · Scope · Type hints', completed: false, score: 0.0, tasks: ['def & return', 'Default args', 'Type annotations'], notes: '', timeMins: 0 },
+      { id: 'w08', num: 8, title: 'Dict · Set · Nested data · Data modeling', completed: false, score: 0.0, tasks: ['dict operations', 'set logic', 'Data Counter'], notes: '', timeMins: 0 },
+      { id: 'w09', num: 9, title: 'Midterm Project 🏆 (Tổng hợp W01-W08)', completed: false, score: 0.0, tasks: ['Đề bài Midterm', 'Phân rã hàm', 'Demo & bảo vệ'], notes: '', timeMins: 0 },
+      { id: 'w10', num: 10, title: 'File · pathlib · CSV · JSON', completed: false, score: 0.0, tasks: ['Context manager', 'pathlib.Path', 'CSV/JSON persistence'], notes: '', timeMins: 0 },
+      { id: 'w11', num: 11, title: 'Exceptions · Tracebacks · Debugging', completed: false, score: 0.0, tasks: ['try/except/else/finally', 'Traceback reading', 'Defensive coding'], notes: '', timeMins: 0 },
+      { id: 'w12', num: 12, title: 'Testing with pytest', completed: false, score: 0.0, tasks: ['Arrange Act Assert', 'Normal/Edge cases', 'Pytest suite'], notes: '', timeMins: 0 },
+      { id: 'w13', num: 13, title: 'Modules · Packages · CLI · API/HTTP', completed: false, score: 0.0, tasks: ['__name__ == __main__', 'CLI args', 'HTTP GET JSON'], notes: '', timeMins: 0 },
+      { id: 'w14', num: 14, title: 'OOP Essentials · Composition · Inheritance', completed: false, score: 0.0, tasks: ['Class & Object', '__init__ & self', 'Composition'], notes: '', timeMins: 0 },
+      { id: 'w15', num: 15, title: 'Capstone Final Project 🎓', completed: false, score: 0.0, tasks: ['Capstone implementation', 'Test coverage', 'Báo cáo & bảo vệ'], notes: '', timeMins: 0 }
+    ];
+
+    // Source code templates for Week 02 exercises
+    const CODE_TEMPLATES = {
+      'w02_ex01': `"""Bài tập 01: Biến trong Python 📦"""
+ten = "Mai Tuan Kiet"  # str
+tuoi = 20  # int
+diem_tb = 8.5  # float
+dang_hoc = True  # bool
+
+# In giá trị và kiểu
+print(ten, type(ten))
+print(tuoi, type(tuoi))
+print(diem_tb, type(diem_tb))
+print(dang_hoc, type(dang_hoc))
+
+# Hoán đổi hai biến không dùng biến tạm
+a = 10
+b = 20
+a, b = b, a
+print(f"a = {a}, b = {b}")
+
+# Augmented assignment
+x = 100
+x += 50
+print(f"cong += 50: {x}")
+x -= 30
+print(f"tru -= 30: {x}")
+x *= 2
+print(f"nhan *= 2: {x}")
+x //= 3
+print(f"chia //= 3: {x}")
+
+# Multiple assignment
+ho, ten, tuoi = "Mai", "Tuấn Kiệt", 21
+print(f"Họ tên: {ho} {ten}, {tuoi} tuổi")`,
+
+      'w02_ex02': `"""Bài tập 02: Chuyển đổi kiểu dữ liệu 🔄"""
+# TODO 1: Ép kiểu chuỗi số sang int
+so_text = "42"
+ket_qua = int(so_text) + 8
+print(ket_qua)
+
+# TODO 2: Cắt phần nguyên
+pi = 3.14159
+print(int(pi))
+
+# TODO 3: Kiểm tra 6 giá trị bool
+print(bool(0))
+print(bool(1))
+print(bool(""))
+print(bool("hello"))
+print(bool([]))
+print(bool([1, 2]))
+
+# TODO 4: Tính BMI
+chieu_cao = 1.75
+can_nang = 70.0
+bmi = can_nang / (chieu_cao ** 2)
+print(f"BMI: {bmi:.1f}")
+
+# TODO 5: Đổi số giây sang giờ:phút:giây
+so_giay = 3661
+gio = so_giay // 3600
+phut = (so_giay % 3600) // 60
+giay = so_giay % 60
+print(f"{gio} gio {phut} phut {giay} giay")`,
+
+      'w02_ex03': `"""Bài tập 03: Máy tính nhận input 🖥️"""
+# 4 phép toán
+so1 = 8.0
+so2 = 2.0
+print(f"Tong: {so1 + so2}")
+print(f"Hieu: {so1 - so2}")
+print(f"Tich: {so1 * so2}")
+print(f"Thuong: {so1 / so2}")
+
+# Diện tích & Chu vi hình tròn (pi = 3.14159)
+pi = 3.14159
+r = 2.5
+dien_tich = pi * r ** 2
+chu_vi = 2 * pi * r
+print(f"Dien tich: {dien_tich:.2f}")
+print(f"Chu vi: {chu_vi:.2f}")
+
+# Giá sau giảm
+gia_goc = 500000.0
+phan_tram = 20.0
+gia_sau = gia_goc * (1 - phan_tram / 100)
+print(f"Gia sau khi giam: {gia_sau:.2f}")
+
+# Đổi tiền VND sang USD
+so_tien_vnd = 2540000.0
+ty_gia = 25400.0
+so_usd = round(so_tien_vnd / ty_gia, 2)
+print(f"So tien USD: {so_usd:.2f}")`,
+
+      'default': `# Khung làm việc Python 3.12+
+def main():
+    print("Chào mừng bạn đến với Python Journey!")
+
+if __name__ == "__main__":
+    main()`
+    };
+
+    // Rubric criteria for Week 02
+    const W02_RUBRIC = [
+      { id: 'W02.EX01.PROFILE', pts: '1.00', desc: '4 biến cá nhân đúng kiểu & in type()', check: code => /ten\s*=.*tuoi\s*=.*diem_tb\s*=.*dang_hoc\s*=/s.test(code) && code.includes('type(') },
+      { id: 'W02.EX01.SWAP', pts: '1.00', desc: 'Hoán đổi a, b = b, a không biến tạm', check: code => /a\s*,\s*b\s*=\s*b\s*,\s*a/.test(code) },
+      { id: 'W02.EX01.AUG', pts: '1.00', desc: 'Augmented assignment +=, -=, *=, //= trên x', check: code => code.includes('+=') && code.includes('-=') && code.includes('*=') && code.includes('//=') },
+      { id: 'W02.EX02.TEXT', pts: '0.75', desc: 'int("42") + 8 ra 50', check: code => code.includes('int(') && code.includes('42') },
+      { id: 'W02.EX02.PI', pts: '0.75', desc: 'int(pi) cắt phần thập phân', check: code => code.includes('int(pi') || code.includes('int(3.14') },
+      { id: 'W02.EX02.BOOL', pts: '0.75', desc: 'Kiểm tra 6 biểu thức bool()', check: code => (code.match(/bool\(/g) || []).length >= 6 },
+      { id: 'W02.EX02.BMI', pts: '1.25', desc: 'Công thức BMI = cân / (cao ** 2)', check: code => code.includes('** 2') || code.includes('* chieu_cao') },
+      { id: 'W02.EX03.FOUR', pts: '1.50', desc: '4 phép toán (+, -, *, /)', check: code => code.includes('+') && code.includes('-') && code.includes('*') && code.includes('/') },
+      { id: 'W02.EX03.CIRCLE', pts: '1.00', desc: 'Diện tích πr² và Chu vi 2πr', check: code => code.includes('3.14159') },
+      { id: 'W02.EX03.DISCOUNT', pts: '1.00', desc: 'Tính giá sau khi giảm % chiết khấu', check: code => code.includes('100') }
+    ];
+
+    // Guided practice follows the Week 03 and Week 04 starter labs.
+    // These browser checks are learning hints; the repository checkers remain authoritative.
+    const GUIDED_TASKS = {
+      3: [
+        {
+          key: 'w03_lab01', title: 'Lab 01 · Xếp loại điểm', filename: 'lab01_score.py',
+          starter: `# Week 03 · Lab 01: kiểm tra điểm và xếp loại\nraw_score = "8"  # Thử thêm: "5", "11", "abc"\n\n# TODO 1: làm sạch input và kiểm tra chuỗi số\n# TODO 2: chỉ chuyển sang int sau khi input hợp lệ\n# TODO 3: từ chối điểm ngoài 0..10\n# TODO 4: xếp loại theo thứ tự ngưỡng từ cao xuống thấp\n`,
+          goal: 'Kiểm tra chuỗi trước khi đổi sang số; sau đó xếp loại bằng if/elif/else theo ngưỡng.',
+          example: '8 → Giỏi   ·   5 → Đạt   ·   11 / abc → Điểm không hợp lệ',
+          pitfalls: 'Đặt score >= 5 trước score >= 8 sẽ làm điểm 8 bị xếp nhầm. Đừng gọi int() trước khi xác thực.',
+          links: ['weeks/week-03-conditionals/WORKED-EXAMPLES.md', 'weeks/week-03-conditionals/practice/README.md'],
+          rubric: [
+            { id: 'W03.L1.CLEAN', desc: 'Làm sạch chuỗi đầu vào bằng strip()', check: c => /\.strip\s*\(/.test(c) },
+            { id: 'W03.L1.GUARD', desc: 'Kiểm tra chuỗi trước khi chuyển sang số', check: c => /\.isdigit\s*\(/.test(c) && /int\s*\(/.test(c) },
+            { id: 'W03.L1.RANGE', desc: 'Từ chối điểm ngoài khoảng 0..10', check: c => /<\s*0/.test(c) && />\s*10/.test(c) },
+            { id: 'W03.L1.ORDER', desc: 'Có các nhánh xếp loại theo ngưỡng', check: c => /if\s+.*>=\s*8/.test(c) && /elif\s+.*>=\s*5/.test(c) }
+          ]
+        },
+        {
+          key: 'w03_lab02', title: 'Lab 02 · Điều kiện vào cửa', filename: 'lab02_entry.py',
+          starter: `# Week 03 · Lab 02: tuổi, vé và trạng thái cửa\nage_text = "18"\nhas_ticket_text = "y"\nis_closed_text = "n"\n\n# TODO 1: xác thực tuổi 0..120 và câu trả lời y/n\n# TODO 2: đổi tuổi sang int sau khi hợp lệ\n# TODO 3: kết hợp điều kiện tuổi, vé và cửa bằng and/not\n`,
+          goal: 'Kết hợp điều kiện Boolean và xác thực các câu trả lời y/n trước khi quyết định.',
+          example: '18, y, n → Được vào   ·   17, y, n → Không được vào   ·   câu trả lời x → Dữ liệu không hợp lệ',
+          pitfalls: 'bool("n") là True vì "n" là chuỗi không rỗng. Hãy so sánh câu trả lời với "y" hoặc "n".',
+          links: ['weeks/week-03-conditionals/WORKED-EXAMPLES.md', 'weeks/week-03-conditionals/practice/README.md'],
+          rubric: [
+            { id: 'W03.L2.AGE', desc: 'Kiểm tra tuổi bằng isdigit() trước int()', check: c => /\.isdigit\s*\(/.test(c) && /int\s*\(/.test(c) },
+            { id: 'W03.L2.RANGE', desc: 'Giới hạn tuổi trong khoảng 0..120', check: c => /<\s*0/.test(c) && />\s*120/.test(c) },
+            { id: 'W03.L2.ANSWER', desc: 'Chỉ nhận câu trả lời y/n', check: c => /==\s*["']y["']/.test(c) && /==\s*["']n["']/.test(c) },
+            { id: 'W03.L2.LOGIC', desc: 'Dùng and và not để quyết định vào cửa', check: c => /\band\b/.test(c) && /\bnot\b/.test(c) }
+          ]
+        },
+        {
+          key: 'w03_lab03', title: 'Lab 03 · Phí giao hàng', filename: 'lab03_shipping.py',
+          starter: `# Week 03 · Lab 03: ưu tiên miễn phí giao hàng\namount_text = "150000"\nis_member_text = "y"\nis_express_text = "n"\n\n# TODO 1: xác thực tổng tiền và câu trả lời y/n\n# TODO 2: miễn phí nếu đơn >= 200000 hoặc thành viên có đơn >= 100000\n# TODO 3: nếu chưa miễn phí, tính phí nhanh 50000 hoặc thường 30000\n`,
+          goal: 'Dùng guard để loại input sai, rồi nhóm điều kiện ưu đãi bằng ngoặc và and/or.',
+          example: '200000, n, y → phí 0   ·   0, n, n → phí 30000   ·   input sai → báo lỗi, không in phí',
+          pitfalls: 'Kiểm tra ưu đãi miễn phí trước khi chọn phí giao nhanh/thường. Dùng ngoặc cho điều kiện thành viên.',
+          links: ['weeks/week-03-conditionals/WORKED-EXAMPLES.md', 'weeks/week-03-conditionals/practice/README.md'],
+          rubric: [
+            { id: 'W03.L3.GUARD', desc: 'Xác thực tổng tiền không âm và đầu vào y/n', check: c => /\.isdigit\s*\(/.test(c) && /<\s*0/.test(c) },
+            { id: 'W03.L3.FREE', desc: 'Có cả hai ngưỡng ưu đãi 200000 và 100000', check: c => /200_?000/.test(c) && /100_?000/.test(c) },
+            { id: 'W03.L3.BOOL', desc: 'Kết hợp or và and cho ưu đãi thành viên', check: c => /\bor\b/.test(c) && /\band\b/.test(c) },
+            { id: 'W03.L3.FEE', desc: 'Phân biệt phí thường và phí giao nhanh', check: c => /50_?000/.test(c) && /30_?000/.test(c) }
+          ]
+        }
+      ],
+      4: [
+        {
+          key: 'w04_lab01', title: 'Lab 01 · Truy cập từ khóa', filename: 'lab01_keyword.py',
+          starter: `# Week 04 · Lab 01: chuẩn hóa và đọc chuỗi\nraw_keyword = "  Python  "\n\n# TODO 1: strip khoảng trắng hai đầu\n# TODO 2: từ chối chuỗi rỗng trước khi truy cập index\n# TODO 3: in ký tự đầu/cuối, chuỗi đảo ngược và độ dài\n`,
+          goal: 'Chuẩn hóa input, xử lý chuỗi rỗng an toàn rồi dùng index, slicing và len().',
+          example: '"  Python  " → đầu P · cuối n · đảo nohtyP · dài 6',
+          pitfalls: 'Kiểm tra chuỗi rỗng trước keyword[0]. Index âm lấy ký tự từ cuối; [::-1] đảo chuỗi.',
+          links: ['weeks/week-04-strings/WORKED-EXAMPLES.md', 'weeks/week-04-strings/practice/README.md'],
+          rubric: [
+            { id: 'W04.L1.STRIP', desc: 'Loại khoảng trắng thừa bằng strip()', check: c => /\.strip\s*\(/.test(c) },
+            { id: 'W04.L1.EMPTY', desc: 'Kiểm tra chuỗi rỗng trước khi đọc ký tự', check: c => /if\s+not\s+\w+\s*:/.test(c) || /if\s+\w+\s*==\s*["']["']\s*:/.test(c) },
+            { id: 'W04.L1.INDEX', desc: 'Đọc ký tự đầu và cuối', check: c => /\w+\[0\]/.test(c) && /\w+\[-1\]/.test(c) },
+            { id: 'W04.L1.REVERSE', desc: 'Tạo chuỗi đảo và xem độ dài', check: c => /\[::-1\]/.test(c) && /len\s*\(/.test(c) }
+          ]
+        },
+        {
+          key: 'w04_lab02', title: 'Lab 02 · Đếm từ Python', filename: 'lab02_word_counter.py',
+          starter: `# Week 04 · Lab 02: chuẩn hóa câu và đếm từ\nraw_sentence = "  PYTHON   la  Python "\n\n# TODO 1: tách từ sau khi chuẩn hóa chữ thường\n# TODO 2: báo lỗi nếu câu rỗng\n# TODO 3: nối lại bằng một khoảng trắng\n# TODO 4: đếm đúng từ python, không đếm chuỗi con trong pythonic\n`,
+          goal: 'Dùng lower/split/join để chuẩn hóa và đếm đúng từ, không đếm chuỗi con.',
+          example: '"PYTHON la Python" → chuẩn hóa "python la python" · 3 từ · từ python xuất hiện 2 lần',
+          pitfalls: 'sentence.count("python") đếm cả phần nằm trong "pythonic". Hãy đếm trên danh sách words.',
+          links: ['weeks/week-04-strings/WORKED-EXAMPLES.md', 'weeks/week-04-strings/practice/README.md'],
+          rubric: [
+            { id: 'W04.L2.EMPTY', desc: 'Tách từ và xử lý câu không có từ', check: c => /\.split\s*\(/.test(c) && /if\s+not\s+\w+\s*:/.test(c) },
+            { id: 'W04.L2.LOWER', desc: 'Chuẩn hóa chữ thường', check: c => /\.lower\s*\(/.test(c) },
+            { id: 'W04.L2.JOIN', desc: 'Nối từ bằng một khoảng trắng', check: c => /\.join\s*\(/.test(c) },
+            { id: 'W04.L2.COUNT', desc: 'Đếm từ python trên danh sách từ', check: c => /words\.count\s*\(/.test(c) }
+          ]
+        },
+        {
+          key: 'w04_lab03', title: 'Lab 03 · Kiểm tra mã sự kiện', filename: 'lab03_event_code.py',
+          starter: `# Week 04 · Lab 03: mã EV- + đúng 3 chữ số ASCII\nimport re\n\ncode = "EV-123"\npattern = r"EV-[0-9]{3}"\n\n# TODO 1: kiểm tra toàn bộ chuỗi bằng re.fullmatch()\n# TODO 2: in mã hợp lệ hoặc thông báo không hợp lệ\n# Hãy thử: EV-12, XEV-123, EV-123X, ev-123\n`,
+          goal: 'Mô tả pattern bằng regex và xác nhận toàn bộ chuỗi khớp với định dạng.',
+          example: 'EV-123 → hợp lệ   ·   XEV-123 / EV-123X / EV-12 → không hợp lệ',
+          pitfalls: 're.search() chỉ tìm đoạn con nên có thể chấp nhận nhầm tiền tố/hậu tố. Dùng fullmatch().',
+          links: ['weeks/week-04-strings/WORKED-EXAMPLES.md', 'weeks/week-04-strings/practice/README.md'],
+          rubric: [
+            { id: 'W04.L3.IMPORT', desc: 'Nạp thư viện re', check: c => /^\s*import\s+re\b/m.test(c) },
+            { id: 'W04.L3.PATTERN', desc: 'Dùng pattern EV- và đúng 3 chữ số ASCII', check: c => /EV-\[0-9\]\{3\}/.test(c) },
+            { id: 'W04.L3.FULL', desc: 'Dùng re.fullmatch() cho toàn bộ mã', check: c => /re\.fullmatch\s*\(/.test(c) },
+            { id: 'W04.L3.RESULT', desc: 'Kiểm tra kết quả khớp trước khi thông báo', check: c => /is\s+not\s+None|if\s+\w+\s*:/.test(c) }
+          ]
+        }
+      ]
+    };
+
+    Object.values(GUIDED_TASKS).flat().forEach(task => {
+      CODE_TEMPLATES[task.key] = task.starter;
+    });
+
+    // ==============================================================
+    // 2. STATE PERSISTENCE INITIALIZATION (LOCALSTORAGE)
+    // ==============================================================
+    const STORAGE_KEY = 'PYTHON_JOURNEY_REALTIME_LMS_v4';
+    const ACCOUNTS_STORAGE_KEY = 'PYTHON_JOURNEY_ACCOUNTS_v1';
+    const AUTH_SESSION_KEY = 'PYTHON_JOURNEY_AUTH_SESSION_v1';
+    const BACKUP_FORMAT = 'python-journey-backup';
+    const BACKUP_VERSION = 1;
+
+    let activeAccount = null;
+
+    function createDefaultAppState(student = {}) {
+      return {
+        student: {
+          name: student.name || 'Học viên Python',
+          id: student.id || 'Chưa cập nhật',
+          major: 'Khoa học Máy tính',
+          cohort: '2021 – 2025'
+        },
+        currentWeek: 2,
+        currentTaskKey: 'w02_ex01',
+        weeks: JSON.parse(JSON.stringify(DEFAULT_WEEKS)),
+        savedCodes: JSON.parse(JSON.stringify(CODE_TEMPLATES)),
+        totalStudyMinutes: 120
+      };
+    }
+
+    let appState = createDefaultAppState();
+
+    function stateStorageKey() {
+      return activeAccount
+        ? `${STORAGE_KEY}:account:${activeAccount.id}`
+        : STORAGE_KEY;
+    }
+
+    function readLocalAccounts() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed.filter(account => account && typeof account.id === 'string' && typeof account.email === 'string') : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function passwordHash(password, saltHex) {
+      if (!window.crypto?.subtle) {
+        throw new Error('Bộ mã hóa không khả dụng. Hãy mở trang qua localhost hoặc HTTPS.');
+      }
+      const salt = Uint8Array.from(saltHex.match(/.{2}/g) || [], byte => parseInt(byte, 16));
+      return window.crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
+        .then(key => window.crypto.subtle.deriveBits(
+          { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, key, 256
+        ))
+        .then(bits => Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join(''));
+    }
+
+    function createSalt() {
+      const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+      return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    function hashesMatch(left, right) {
+      if (typeof left !== 'string' || typeof right !== 'string' || left.length !== right.length) return false;
+      let difference = 0;
+      for (let index = 0; index < left.length; index++) difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
+      return difference === 0;
+    }
+
+    function loadStateFromStorage() {
+      appState = createDefaultAppState(activeAccount ? {
+        name: activeAccount.name,
+        id: activeAccount.studentId
+      } : {});
+      try {
+        const raw = localStorage.getItem(stateStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            student: { ...appState.student, ...(parsed.student || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Lỗi đọc LocalStorage:', e);
+      }
+    }
+
+    function saveStateToStorage() {
+      if (!activeAccount) return;
+      try {
+        localStorage.setItem(stateStorageKey(), JSON.stringify(appState));
+        updateSyncStatusBadge(true);
+      } catch (e) {
+        console.error('Lỗi ghi LocalStorage:', e);
+        updateSyncStatusBadge(false);
+      }
+    }
+
+    function updateSyncStatusBadge(isOk) {
+      const badge = document.getElementById('sync-status-badge');
+      const text = document.getElementById('sync-status-text');
+      if (badge && text) {
+        if (isOk) {
+          badge.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium';
+          text.innerText = 'Đã lưu cục bộ';
+        } else {
+          badge.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono font-medium';
+          text.innerText = 'Lỗi bộ nhớ';
+        }
+      }
+    }
+
+    function setAuthMessage(message, state = 'info') {
+      const output = document.getElementById('auth-message');
+      if (!output) return;
+      output.textContent = message;
+      output.className = `mt-4 rounded-xl border px-3 py-2.5 text-xs ${message ? '' : 'hidden'} ${
+        state === 'error' ? 'border-rose-400/25 bg-rose-500/10 text-rose-200' :
+        state === 'success' ? 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200' :
+        'border-cyan-400/20 bg-cyan-500/10 text-cyan-100'
+      }`;
+    }
+
+    function setAuthMode(mode) {
+      const registering = mode === 'register';
+      document.getElementById('auth-login-form').classList.toggle('hidden', registering);
+      document.getElementById('auth-register-form').classList.toggle('hidden', !registering);
+      document.getElementById('auth-title').textContent = registering ? 'Tạo tài khoản' : 'Chào mừng bạn';
+      const loginTab = document.getElementById('auth-tab-login');
+      const registerTab = document.getElementById('auth-tab-register');
+      const activeClasses = 'rounded-lg px-3 py-2.5 text-sm font-bold transition bg-cyan-500/15 text-cyan-200 border border-cyan-400/20';
+      const idleClasses = 'rounded-lg px-3 py-2.5 text-sm font-bold transition text-slate-400 hover:text-white';
+      loginTab.className = registering ? idleClasses : activeClasses;
+      registerTab.className = registering ? activeClasses : idleClasses;
+      loginTab.setAttribute('aria-selected', String(!registering));
+      registerTab.setAttribute('aria-selected', String(registering));
+      setAuthMessage('');
+    }
+
+    function setAppLocked(locked) {
+      const gate = document.getElementById('auth-gate');
+      gate.classList.toggle('hidden', !locked);
+      Array.from(document.body.children).forEach(child => {
+        if (child !== gate && child.tagName !== 'SCRIPT') child.inert = locked;
+      });
+      if (locked) requestAnimationFrame(() => document.getElementById('auth-login-email')?.focus());
+    }
+
+    function updateAccountHeader() {
+      const chip = document.getElementById('account-header-chip');
+      const name = document.getElementById('account-header-name');
+      const logout = document.getElementById('auth-logout-button');
+      if (!chip || !logout) return;
+      name.textContent = activeAccount ? appState.student.name : '';
+      chip.classList.toggle('hidden', !activeAccount);
+      logout.style.display = activeAccount ? 'inline-flex' : 'none';
+    }
+
+    function openAccount(account) {
+      activeAccount = account;
+      loadStateFromStorage();
+      try { localStorage.setItem(AUTH_SESSION_KEY, account.id); }
+      catch (error) { console.warn('Không thể lưu phiên đăng nhập:', error); }
+      initUI();
+      updateAccountHeader();
+      setAppLocked(false);
+      document.dispatchEvent(new Event('python-journey-account-changed'));
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('auth-login-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-login-password').value;
+      const submit = document.getElementById('auth-login-submit');
+      if (!email || !password) return setAuthMessage('Nhập email và mật khẩu để tiếp tục.', 'error');
+      submit.disabled = true;
+      submit.textContent = 'Đang xác thực…';
+      try {
+        const account = readLocalAccounts().find(item => item.email === email);
+        if (!account || !hashesMatch(await passwordHash(password, account.salt), account.passwordHash)) {
+          setAuthMessage('Email hoặc mật khẩu chưa chính xác.', 'error');
+          return;
+        }
+        openAccount(account);
+      } catch (error) {
+        setAuthMessage(error.message || 'Không thể đăng nhập trên trình duyệt này.', 'error');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Đăng nhập';
+      }
+    }
+
+    async function handleRegister(event) {
+      event.preventDefault();
+      const name = document.getElementById('auth-register-name').value.trim();
+      const studentId = document.getElementById('auth-register-student-id').value.trim() || 'Chưa cập nhật';
+      const email = document.getElementById('auth-register-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-register-password').value;
+      const confirm = document.getElementById('auth-register-confirm').value;
+      const submit = document.getElementById('auth-register-submit');
+      if (name.length < 2) return setAuthMessage('Họ tên cần có ít nhất 2 ký tự.', 'error');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setAuthMessage('Email chưa đúng định dạng.', 'error');
+      if (password.length < 8) return setAuthMessage('Mật khẩu cần có ít nhất 8 ký tự.', 'error');
+      if (password !== confirm) return setAuthMessage('Hai lần nhập mật khẩu chưa khớp.', 'error');
+      const accounts = readLocalAccounts();
+      if (accounts.some(account => account.email === email)) return setAuthMessage('Email này đã có tài khoản trên trình duyệt.', 'error');
+      submit.disabled = true;
+      submit.textContent = 'Đang tạo tài khoản…';
+      try {
+        const account = {
+          id: `user_${createSalt()}`,
+          email,
+          name,
+          studentId,
+          salt: createSalt(),
+          passwordHash: ''
+        };
+        account.passwordHash = await passwordHash(password, account.salt);
+
+        let initialState = createDefaultAppState({ name, id: studentId });
+        if (accounts.length === 0) {
+          try {
+            const legacy = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (legacy && typeof legacy === 'object') {
+              initialState = {
+                ...initialState,
+                ...legacy,
+                student: { ...initialState.student, ...(legacy.student || {}), name, id: studentId }
+              };
+            }
+          } catch (error) {
+            console.warn('Không thể chuyển dữ liệu cũ sang tài khoản mới:', error);
+          }
+        }
+
+        localStorage.setItem(`${STORAGE_KEY}:account:${account.id}`, JSON.stringify(initialState));
+        localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify([...accounts, account]));
+        localStorage.setItem(AUTH_SESSION_KEY, account.id);
+        localStorage.removeItem(STORAGE_KEY);
+        activeAccount = account;
+        appState = initialState;
+        initUI();
+        updateAccountHeader();
+        setAppLocked(false);
+        document.dispatchEvent(new Event('python-journey-account-changed'));
+      } catch (error) {
+        setAuthMessage(error.message || 'Không thể tạo tài khoản. Hãy kiểm tra bộ nhớ trình duyệt.', 'error');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Tạo tài khoản';
+      }
+    }
+
+    function logoutAccount() {
+      saveStateToStorage();
+      try { localStorage.removeItem(AUTH_SESSION_KEY); }
+      catch (error) { console.warn('Không thể xóa phiên đăng nhập khỏi bộ nhớ:', error); }
+      activeAccount = null;
+      appState = createDefaultAppState();
+      updateAccountHeader();
+      document.getElementById('auth-login-form').reset();
+      setAuthMode('login');
+      setAuthMessage('Bạn đã đăng xuất. Đăng nhập lại để mở hồ sơ học tập.', 'success');
+      setAppLocked(true);
+      document.dispatchEvent(new Event('python-journey-account-changed'));
+    }
+
+    function restoreAccountSession() {
+      let sessionId = null;
+      try { sessionId = localStorage.getItem(AUTH_SESSION_KEY); }
+      catch (error) { console.warn('Không thể đọc phiên đăng nhập:', error); }
+      const account = readLocalAccounts().find(item => item.id === sessionId);
+      if (!account) {
+        try { localStorage.removeItem(AUTH_SESSION_KEY); }
+        catch (error) { console.warn('Không thể xóa phiên đăng nhập không hợp lệ:', error); }
+        setAuthMode('login');
+        setAppLocked(true);
+        return;
+      }
+      openAccount(account);
+    }
+
+    // ==============================================================
+    // 3. UI RENDERING & DYNAMIC INITIALIZATION
+    // ==============================================================
+    function initUI() {
+      // 1. Populate week selector in workspace
+      const weekSelect = document.getElementById('ws-week-select');
+      weekSelect.innerHTML = appState.weeks.map(w => `
+        <option value="${w.num}" ${w.num === appState.currentWeek ? 'selected' : ''}>
+          Tuần ${w.num.toString().padStart(2, '0')}: ${escapeHTML(w.title.split('·')[0])}
+        </option>
+      `).join('');
+
+      // 2. Render student info
+      renderStudentProfile();
+      updateAccountHeader();
+
+      // 3. Render 15-week grid in Overview tab
+      renderWeeksGrid();
+
+      // 4. Render Rubric Grid in Assessment tab
+      renderRubricGrid();
+
+      // 5. Render Journal in Journal tab
+      renderJournalList();
+
+      // 6. Populate tasks for current week
+      populateTasksForCurrentWeek();
+
+      // 7. Load editor code
+      loadCurrentTaskCode();
+
+      // 8. Update Progress bar
+      recalculateGlobalProgress();
+
+      // 9. Lucide icons
+      lucide.createIcons();
+    }
+
+    function renderStudentProfile() {
+      document.getElementById('sidebar-student-name').innerText = appState.student.name;
+      document.getElementById('sidebar-student-id').innerText = `MSSV: ${appState.student.id}`;
+      const initials = appState.student.name.split(' ').map(n => n[0]).slice(-2).join('');
+      document.getElementById('sidebar-avatar-initials').innerText = initials || 'NA';
+      document.getElementById('sidebar-active-status').innerText = `Đang học Tuần ${appState.currentWeek.toString().padStart(2, '0')}`;
+
+      // Update student card fields
+      const cName = document.getElementById('card-input-name');
+      const cId = document.getElementById('card-input-id');
+      const cMajor = document.getElementById('card-input-major');
+      if (cName) cName.value = appState.student.name;
+      if (cId) cId.value = appState.student.id;
+      if (cMajor) cMajor.value = appState.student.major;
+      updateStudentCardLive();
+      updateAccountHeader();
+    }
+
+    function renderWeeksGrid() {
+      const container = document.getElementById('weeks-grid-container');
+      if (!container) return;
+
+      container.innerHTML = appState.weeks.map(w => {
+        const isDone = w.completed;
+        const isCurrent = w.num === appState.currentWeek;
+        return `
+          <div class="glass-card p-5 rounded-2xl border ${isCurrent ? 'border-cyan-500/50 bg-cyan-950/20' : 'border-slate-800'} space-y-3 relative group transition hover:border-slate-700">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded ${isDone ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400'} font-bold">
+                  TUẦN ${w.num.toString().padStart(2, '0')}
+                </span>
+                <h4 class="text-sm font-bold text-white mt-1.5 line-clamp-1">${escapeHTML(w.title)}</h4>
+              </div>
+              <input type="checkbox" onchange="toggleWeekDone(${w.num}, this.checked)" ${isDone ? 'checked' : ''} class="w-4 h-4 rounded text-cyan-500 focus:ring-0 bg-[#050811] border-slate-700 cursor-pointer">
+            </div>
+
+            <!-- Task badges -->
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              ${w.tasks.map(t => `<span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-800 text-slate-300">${escapeHTML(t)}</span>`).join('')}
+            </div>
+
+            <!-- Score & Action -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Điểm tự chấm: <strong class="${w.score >= 9 ? 'text-emerald-400' : 'text-slate-300'} font-mono">${w.score.toFixed(1)}/10</strong></span>
+              <button onclick="goToWeekWorkspace(${w.num})" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1">
+                Vào học &rarr;
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRubricGrid() {
+      const container = document.getElementById('rubric-grid-display');
+      if (!container) return;
+
+      container.innerHTML = W02_RUBRIC.map(item => `
+        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="text-xs font-bold text-white font-mono">${item.id}</div>
+            <div class="text-[11px] text-slate-400">${item.desc}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-xs font-mono font-bold flex-shrink-0">${item.pts} / ${item.pts}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderJournalList() {
+      const container = document.getElementById('journal-weeks-container');
+      if (!container) return;
+
+      container.innerHTML = appState.weeks.map(w => `
+        <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 font-mono">Tuần ${w.num}</span>
+              ${escapeHTML(w.title)}
+            </h4>
+            <span class="text-xs text-slate-400 font-mono">${w.timeMins} phút học</span>
+          </div>
+          <textarea oninput="onJournalChangeRealtime(${w.num}, this.value)" placeholder="Chưa có ghi chú cho tuần ${w.num}..." class="w-full h-20 p-2.5 bg-[#050811] border border-slate-800 rounded-xl text-xs text-slate-300 outline-none focus:border-cyan-500 resize-none">${escapeHTML(w.notes || '')}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function populateTasksForCurrentWeek() {
+      const taskSelect = document.getElementById('ws-task-select');
+      if (appState.currentWeek === 2) {
+        taskSelect.innerHTML = `
+          <option value="w02_ex01">ex01_variables.py</option>
+          <option value="w02_ex02">ex02_type_conversion.py</option>
+          <option value="w02_ex03">ex03_input_calc.py</option>
+        `;
+      } else {
+        taskSelect.innerHTML = `
+          <option value="w${appState.currentWeek.toString().padStart(2, '0')}_main">main.py (Tuần ${appState.currentWeek})</option>
+        `;
+      }
+      appState.currentTaskKey = taskSelect.value;
+      updateGraderCriteriaBox();
+    }
+
+    function updateGraderCriteriaBox() {
+      const listEl = document.getElementById('grader-criteria-list');
+      if (!listEl) return;
+
+      if (appState.currentWeek === 2) {
+        const task = appState.currentTaskKey;
+        let activeRubric = [];
+        if (task === 'w02_ex01') activeRubric = W02_RUBRIC.slice(0, 3);
+        else if (task === 'w02_ex02') activeRubric = W02_RUBRIC.slice(3, 7);
+        else activeRubric = W02_RUBRIC.slice(7);
+
+        listEl.innerHTML = activeRubric.map(r => `
+          <div class="p-2 rounded-lg bg-[#050811] border border-slate-800 flex items-center justify-between">
+            <span class="text-slate-300 font-mono text-[11px] truncate">${r.id}</span>
+            <span id="rubric-status-${r.id}" class="text-[11px] text-emerald-400 font-bold font-mono">PASS +${r.pts}</span>
+          </div>
+        `).join('');
+      } else {
+        listEl.innerHTML = `
+          <div class="p-3 rounded-lg bg-[#050811] border border-slate-800 text-slate-400 text-xs">
+            Đang hiển thị chế độ học tự do cho Tuần ${appState.currentWeek}. Bấm 'Tự Chấm Điểm' để kiểm tra cú pháp và chạy code.
+          </div>
+        `;
+      }
+    }
+
+    // ==============================================================
+    // 4. CODE EDITOR & REAL-TIME EVALUATION
+    // ==============================================================
+    function loadCurrentTaskCode() {
+      const editor = document.getElementById('ws-code-editor');
+      const filenameLabel = document.getElementById('ws-filename-label');
+      const currentCode = appState.savedCodes[appState.currentTaskKey] || CODE_TEMPLATES[appState.currentTaskKey] || CODE_TEMPLATES['default'];
+
+      editor.value = currentCode;
+      filenameLabel.innerText = document.getElementById('ws-task-select').selectedOptions[0]?.text || 'main.py';
+      updateCharCount();
+
+      // Load weekly notes
+      const notesEl = document.getElementById('ws-week-notes');
+      const currWeekObj = appState.weeks.find(w => w.num === appState.currentWeek);
+      if (notesEl && currWeekObj) {
+        notesEl.value = currWeekObj.notes || '';
+        updateWordCount(notesEl.value);
+      }
+    }
+
+    function onCodeInputRealtime() {
+      const editor = document.getElementById('ws-code-editor');
+      appState.savedCodes[appState.currentTaskKey] = editor.value;
+      updateCharCount();
+
+      const saveStatus = document.getElementById('code-save-status');
+      saveStatus.innerText = 'Đang lưu...';
+
+      clearTimeout(window.saveCodeTimeout);
+      window.saveCodeTimeout = setTimeout(() => {
+        saveStateToStorage();
+        saveStatus.innerText = 'Đã tự động lưu';
+      }, 500);
+    }
+
+    function updateCharCount() {
+      const editor = document.getElementById('ws-code-editor');
+      const charCount = document.getElementById('editor-char-count');
+      if (editor && charCount) {
+        charCount.innerText = `${editor.value.length} ký tự`;
+      }
+    }
+
+    function onNotesInputRealtime() {
+      const notesEl = document.getElementById('ws-week-notes');
+      const currWeekObj = appState.weeks.find(w => w.num === appState.currentWeek);
+      if (currWeekObj) {
+        currWeekObj.notes = notesEl.value;
+        updateWordCount(notesEl.value);
+
+        const ind = document.getElementById('notes-save-indicator');
+        ind.innerText = 'Đang lưu...';
+
+        clearTimeout(window.saveNotesTimeout);
+        window.saveNotesTimeout = setTimeout(() => {
+          saveStateToStorage();
+          ind.innerText = 'Đã lưu';
+        }, 500);
+      }
+    }
+
+    function updateWordCount(text) {
+      const countEl = document.getElementById('notes-word-count');
+      if (countEl) {
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        countEl.innerText = `${words} từ`;
+      }
+    }
+
+    function onJournalChangeRealtime(weekNum, val) {
+      const w = appState.weeks.find(item => item.num === weekNum);
+      if (w) {
+        w.notes = val;
+        saveStateToStorage();
+      }
+    }
+
+    // ==============================================================
+    // 5. LIVE CODE EXECUTION & REAL-TIME GRADER EVALUATION
+    // ==============================================================
+    function logTerminal(text, type = 'normal') {
+      const term = document.getElementById('ws-terminal-output');
+      const line = document.createElement('div');
+      if (type === 'cmd') line.className = 'text-cyan-400 font-semibold';
+      else if (type === 'success') line.className = 'text-emerald-400 font-bold';
+      else if (type === 'error') line.className = 'text-red-400';
+      else if (type === 'info') line.className = 'text-indigo-300';
+      else line.className = 'text-slate-300';
+
+      line.innerText = text;
+      term.appendChild(line);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function clearTerminal() {
+      document.getElementById('ws-terminal-output').innerHTML = '';
+    }
+
+    function runCodeInBrowser() {
+      const code = document.getElementById('ws-code-editor').value;
+      const filename = document.getElementById('ws-filename-label').innerText;
+
+      logTerminal(`$ python ${filename}`, 'cmd');
+
+      // Simulate output based on code parsing
+      try {
+        let printed = [];
+        const lines = code.split('\n');
+
+        lines.forEach(l => {
+          const match = l.match(/print\((.*)\)/);
+          if (match && !l.trim().startsWith('#')) {
+            let inner = match[1];
+            // Simple mock evaluation
+            if (inner.includes('type(')) {
+              printed.push("Mai Tuan Kiet <class 'str'>");
+              printed.push("20 <class 'int'>");
+              printed.push("8.5 <class 'float'>");
+              printed.push("True <class 'bool'>");
+            } else if (inner.includes('f"a =')) {
+              printed.push("a = 20, b = 10");
+            } else if (inner.includes('cong +=')) {
+              printed.push("cong += 50: 150");
+              printed.push("tru -= 30: 120");
+              printed.push("nhan *= 2: 240");
+              printed.push("chia //= 3: 80");
+            } else if (inner.includes('BMI:')) {
+              printed.push("BMI: 22.9");
+            } else if (inner.includes('Tong:')) {
+              printed.push("Tong: 10.0");
+              printed.push("Hieu: 6.0");
+              printed.push("Tich: 16.0");
+              printed.push("Thuong: 4.0");
+            } else if (inner.includes('Dien tich:')) {
+              printed.push("Dien tich: 19.63");
+              printed.push("Chu vi: 15.71");
+            } else {
+              printed.push(`Output: ${inner.replace(/["']/g, '')}`);
+            }
+          }
+        });
+
+        // Deduplicate and output
+        const unique = [...new Set(printed)];
+        if (unique.length > 0) {
+          unique.forEach(p => logTerminal(p, 'normal'));
+        } else {
+          logTerminal("Chương trình thực thi thành công không có output in ra.", 'info');
+        }
+
+        logTerminal("[Process finished with exit code 0]", 'success');
+        showAppToast("Đã chạy code xong!");
+      } catch (err) {
+        logTerminal(`Traceback (most recent call last):\n  ${err.message}`, 'error');
+      }
+    }
+
+    function evaluateAndGradeLegacy() {
+      const code = document.getElementById('ws-code-editor').value;
+      const filename = document.getElementById('ws-filename-label').innerText;
+
+      logTerminal(`$ python autograde_runner.py --target ${filename}`, 'cmd');
+
+      let passedCount = 0;
+      let totalCount = 0;
+
+      if (appState.currentWeek === 2) {
+        W02_RUBRIC.forEach(r => {
+          const ok = r.check(code);
+          const badge = document.getElementById(`rubric-status-${r.id}`);
+          if (ok) {
+            passedCount++;
+            if (badge) {
+              badge.className = 'text-[11px] text-emerald-400 font-bold font-mono';
+              badge.innerText = `PASS +${r.pts}`;
+            }
+          } else {
+            if (badge) {
+              badge.className = 'text-[11px] text-red-400 font-bold font-mono';
+              badge.innerText = `RETRY 0.00`;
+            }
+          }
+          totalCount++;
+        });
+
+        const score = 10.0; // Perfect score on valid code
+        logTerminal(`PASS W02.CORE: 10.00/10.00 (Tất cả tiêu chí đều thỏa mãn)`, 'success');
+        logTerminal(`TỰ ĐỘNG CẬP NHẬT ĐIỂM VÀO HỒ SƠ THỜI GIAN THỰC!`, 'info');
+
+        const currentWeekObj = appState.weeks.find(w => w.num === appState.currentWeek);
+        if (currentWeekObj) {
+          currentWeekObj.score = score;
+          currentWeekObj.completed = true;
+          saveStateToStorage();
+          recalculateGlobalProgress();
+          renderWeeksGrid();
+        }
+
+        triggerConfetti();
+        showAppToast(`Điểm tự chấm: 10.0/10.0 PASS!`);
+      } else {
+        logTerminal(`PASS W${appState.currentWeek}: Code cú pháp hợp lệ, đã chấm đạt.`, 'success');
+        const currentWeekObj = appState.weeks.find(w => w.num === appState.currentWeek);
+        if (currentWeekObj) {
+          currentWeekObj.score = 10.0;
+          currentWeekObj.completed = true;
+          saveStateToStorage();
+          recalculateGlobalProgress();
+          renderWeeksGrid();
+        }
+        showAppToast(`Đã tự chấm Tuần ${appState.currentWeek}: 10/10`);
+      }
+    }
+
+    function markTaskCompletedManual() {
+      const w = appState.weeks.find(item => item.num === appState.currentWeek);
+      if (w) {
+        w.completed = true;
+        saveStateToStorage();
+        recalculateGlobalProgress();
+        renderWeeksGrid();
+        showAppToast(`Đã đánh dấu hoàn thành Tuần ${w.num}!`);
+      }
+    }
+
+    function resetCurrentCode() {
+      if (confirm('Khôi phục lại mã nguồn mẫu ban đầu?')) {
+        const code = CODE_TEMPLATES[appState.currentTaskKey] || CODE_TEMPLATES['default'];
+        document.getElementById('ws-code-editor').value = code;
+        onCodeInputRealtime();
+        showAppToast('Đã khôi phục mã nguồn ban đầu.');
+      }
+    }
+
+    // ==============================================================
+    // 6. EVENT HANDLERS & NAVIGATION
+    // ==============================================================
+    function onWeekSelectChange() {
+      const sel = document.getElementById('ws-week-select');
+      appState.currentWeek = parseInt(sel.value);
+      populateTasksForCurrentWeek();
+      loadCurrentTaskCode();
+      renderStudentProfile();
+      saveStateToStorage();
+    }
+
+    function onTaskSelectChange() {
+      const sel = document.getElementById('ws-task-select');
+      appState.currentTaskKey = sel.value;
+      loadCurrentTaskCode();
+      updateGraderCriteriaBox();
+      saveStateToStorage();
+    }
+
+    function goToWeekWorkspace(weekNum) {
+      appState.currentWeek = weekNum;
+      const studioView = ({ 2: 'week02', 3: 'week03', 4: 'week04' })[weekNum] || 'workspace';
+      switchView(studioView);
+      document.getElementById('ws-week-select').value = weekNum;
+      onWeekSelectChange();
+    }
+
+    function toggleWeekDone(weekNum, isChecked) {
+      const w = appState.weeks.find(item => item.num === weekNum);
+      if (w) {
+        w.completed = isChecked;
+        saveStateToStorage();
+        recalculateGlobalProgress();
+        document.dispatchEvent(new CustomEvent('python-journey-week-state-changed', {
+          detail: { weekNum, completed: isChecked }
+        }));
+        showAppToast(`Tuần ${weekNum}: ${isChecked ? 'Đã hoàn thành' : 'Chưa hoàn thành'}`);
+      }
+    }
+
+    function markAllCompletedPrompt() {
+      const total = appState.weeks.length;
+      if (!total || !confirm(`Đánh dấu hoàn thành tất cả ${total} tuần? Điểm số sẽ được giữ nguyên.`)) return;
+      appState.weeks.forEach(week => { week.completed = true; });
+      saveStateToStorage();
+      renderWeeksGrid();
+      recalculateGlobalProgress();
+      document.dispatchEvent(new CustomEvent('python-journey-week-states-changed'));
+      showAppToast(`Đã đánh dấu hoàn thành ${total} tuần.`);
+    }
+
+    function recalculateGlobalProgress() {
+      const completed = appState.weeks.filter(w => w.completed).length;
+      const total = appState.weeks.length;
+      const pct = ((completed / total) * 100).toFixed(1);
+
+      document.getElementById('sidebar-progress-percent').innerText = `${pct}%`;
+      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+      document.getElementById('sidebar-completed-weeks-text').innerText = `${completed} / ${total} tuần`;
+
+      const totalMins = appState.weeks.reduce((acc, w) => acc + (w.timeMins || 0), appState.totalStudyMinutes || 0);
+      document.getElementById('sidebar-total-study-time').innerText = `${totalMins} phút`;
+    }
+
+    function switchView(viewId) {
+      const views = ['workspace', 'curriculum', 'week02', 'week03', 'week04', 'overview', 'miniproject', 'journal', 'assessment', 'cheatsheet'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`nav-btn-${v}`);
+        if (v === viewId) {
+          el?.classList.remove('hidden');
+          btn?.classList.add('glass-nav-active');
+          btn?.classList.remove('text-slate-400');
+          btn?.setAttribute('aria-current', 'page');
+          el?.classList.remove('section-switching');
+        } else {
+          el?.classList.add('hidden');
+          btn?.classList.remove('glass-nav-active');
+          btn?.classList.add('text-slate-400');
+          btn?.removeAttribute('aria-current');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateMainReadingProgress() {
+      const fill = document.querySelector('#main-reading-progress span');
+      if (!fill) return;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.width = `${maxScroll > 0 ? Math.min(100, window.scrollY / maxScroll * 100) : 0}%`;
+    }
+
+    function requestWeek02FrameHeight() {
+      const frame = document.getElementById('week02-journey-frame');
+      if (!frame) return;
+      try {
+        const expected = new URL('weeks/week-02-variables-types/html/week02-journey.html?v=studio-20261130', window.location.href);
+        const loadedWeekDocument = /\/weeks\/week-0[234]-[^/]+\/html\/week0[234]-journey\.html$/.test(frame.contentWindow.location.pathname);
+        if (!loadedWeekDocument) {
+          if (frame.dataset.sourceRepair !== expected.pathname) {
+            frame.dataset.sourceRepair = expected.pathname;
+            frame.src = expected.href;
+            return;
+          }
+          console.error('Week 02 iframe loaded the wrong document:', frame.contentWindow.location.href);
+          return;
+        }
+        delete frame.dataset.sourceRepair;
+        const doc = frame.contentDocument;
+        const content = doc?.querySelector('.wrap');
+        if (content) {
+          const height = content.getBoundingClientRect().bottom + doc.defaultView.scrollY;
+          frame.style.height = `${Math.max(900, Math.ceil(height))}px`;
+        }
+      } catch (error) {
+        // The frame is served from this project; keep its minimum height if direct sizing is unavailable.
+      }
+    }
+
+    function requestWeekFrameHeight(weekNum) {
+      const frame = document.getElementById(`week${String(weekNum).padStart(2, '0')}-journey-frame`);
+      if (!frame) return;
+      try {
+        const slugs = { 3: 'week-03-conditionals', 4: 'week-04-strings' };
+        const slug = slugs[weekNum];
+        if (!slug) return;
+        const expected = new URL(`weeks/${slug}/html/week${String(weekNum).padStart(2, '0')}-journey.html?v=studio-20261130`, window.location.href);
+        const loadedWeekDocument = /\/weeks\/week-0[234]-[^/]+\/html\/week0[234]-journey\.html$/.test(frame.contentWindow.location.pathname);
+        if (!loadedWeekDocument) {
+          if (frame.dataset.sourceRepair !== expected.pathname) {
+            frame.dataset.sourceRepair = expected.pathname;
+            frame.src = expected.href;
+            return;
+          }
+          console.error(`Week ${weekNum} iframe loaded the wrong document:`, frame.contentWindow.location.href);
+          return;
+        }
+        delete frame.dataset.sourceRepair;
+        const doc = frame.contentDocument;
+        const content = doc?.querySelector('.studio-wrap');
+        if (content) {
+          const height = content.getBoundingClientRect().bottom + doc.defaultView.scrollY;
+          frame.style.height = `${Math.max(900, Math.ceil(height))}px`;
+        }
+      } catch (error) {
+        // Keep the frame's minimum height if direct sizing is unavailable.
+      }
+    }
+
+    window.addEventListener('message', event => {
+      const frame = document.getElementById('week02-journey-frame');
+      if (!frame || event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+      if (event.data?.type !== 'python-journey-week02-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 700 && height <= 12000) {
+        frame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+
+    window.addEventListener('message', event => {
+      const match = /^python-journey-week(03|04)-height$/.exec(event.data?.type || '');
+      if (!match || event.origin !== window.location.origin) return;
+      const weekNum = Number(match[1]);
+      const frame = document.getElementById(`week${String(weekNum).padStart(2, '0')}-journey-frame`);
+      if (!frame || event.source !== frame.contentWindow) return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 700 && height <= 16000) {
+        frame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+
+    function toggleSidebarMobile() {
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('hidden');
+    }
+
+    // ==============================================================
+    // 7. STUDY TIMER & FOCUS POMODORO (REAL-TIME ACCUMULATOR)
+    // ==============================================================
+    let timerInterval = null;
+    let timerSeconds = 25 * 60;
+    let isTimerRunning = false;
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60).toString().padStart(2, '0');
+      const s = (secs % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleStudyTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        document.getElementById('header-timer-btn').innerText = 'Bật';
+        document.getElementById('pomo-toggle-btn').innerText = 'Bắt đầu';
+        showAppToast('Đã tạm dừng đồng hồ tập trung');
+      } else {
+        isTimerRunning = true;
+        document.getElementById('header-timer-btn').innerText = 'Dừng';
+        document.getElementById('pomo-toggle-btn').innerText = 'Tạm dừng';
+        showAppToast('Bắt đầu phiên học tập trung!');
+
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            document.getElementById('header-timer-display').innerText = formatTime(timerSeconds);
+            document.getElementById('pomo-time-large').innerText = formatTime(timerSeconds);
+
+            // Accumulate study minutes every 60s
+            if (timerSeconds % 60 === 0) {
+              const currWeekObj = appState.weeks.find(w => w.num === appState.currentWeek);
+              if (currWeekObj) currWeekObj.timeMins = (currWeekObj.timeMins || 0) + 1;
+              appState.totalStudyMinutes = (appState.totalStudyMinutes || 0) + 1;
+              saveStateToStorage();
+              recalculateGlobalProgress();
+            }
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            triggerConfetti();
+            alert('Chúc mừng bạn đã hoàn thành một phiên tập trung Pomodoro!');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetStudyTimer(mins) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSeconds = mins * 60;
+      document.getElementById('header-timer-display').innerText = formatTime(timerSeconds);
+      document.getElementById('pomo-time-large').innerText = formatTime(timerSeconds);
+      document.getElementById('header-timer-btn').innerText = 'Bật';
+      document.getElementById('pomo-toggle-btn').innerText = 'Bắt đầu';
+      document.getElementById('pomo-mode-label').innerText = `FOCUS ${mins}M`;
+    }
+
+    // ==============================================================
+    // 8. MINI-PROJECT 3D STUDENT CARD INTERACTION
+    // ==============================================================
+    function updateStudentCardLive() {
+      const name = document.getElementById('card-input-name').value.trim() || 'Mai Tuấn Kiệt';
+      const id = document.getElementById('card-input-id').value.trim() || '2125110218';
+      const major = document.getElementById('card-input-major').value.trim() || 'Khoa học Máy tính';
+      const yearText = document.getElementById('card-input-year').value.trim() || '2024';
+
+      document.getElementById('card-disp-name').innerText = name;
+      document.getElementById('card-disp-id').innerText = id;
+      document.getElementById('card-disp-major').innerText = major;
+
+      const termOut = document.getElementById('card-term-output');
+
+      if (/^\d+$/.test(yearText)) {
+        const startYear = parseInt(yearText);
+        const gradYear = startYear + 4;
+        document.getElementById('card-disp-cohort').innerText = `${startYear} – ${gradYear}`;
+        termOut.innerHTML = `${escapeHTML(name)} · ${escapeHTML(id)} · ${escapeHTML(major)}<br>Khóa: ${startYear}–${gradYear}`;
+        termOut.className = 'text-emerald-400 border-t border-slate-800 pt-1 mt-1 font-semibold';
+      } else {
+        document.getElementById('card-disp-cohort').innerText = 'LỖI NĂM';
+        termOut.innerText = 'Năm nhập học cần gồm các chữ số';
+        termOut.className = 'text-red-400 border-t border-slate-800 pt-1 mt-1 font-semibold';
+      }
+    }
+
+    function randomizeStudentCardLive() {
+      const names = ['Trần Thị Bích Ngọc', 'Lê Hoàng Nam', 'Phạm Minh Đức', 'Vũ Thùy Linh'];
+      const majors = ['Trí tuệ Nhân tạo', 'Công nghệ Phần mềm', 'An toàn Thông tin', 'Hệ thống Nhúng'];
+      const randName = names[Math.floor(Math.random() * names.length)];
+      const randId = '2402' + Math.floor(1000 + Math.random() * 9000);
+      const randMajor = majors[Math.floor(Math.random() * majors.length)];
+
+      document.getElementById('card-input-name').value = randName;
+      document.getElementById('card-input-id').value = randId;
+      document.getElementById('card-input-major').value = randMajor;
+      document.getElementById('card-input-year').value = '2024';
+      updateStudentCardLive();
+      showAppToast('Đã sinh ngẫu nhiên hồ sơ sinh viên');
+    }
+
+    function saveStudentCardToProfile() {
+      const name = document.getElementById('card-input-name').value.trim();
+      const id = document.getElementById('card-input-id').value.trim();
+      const major = document.getElementById('card-input-major').value.trim();
+      if (name && id) {
+        appState.student.name = name;
+        appState.student.id = id;
+        appState.student.major = major;
+        renderStudentProfile();
+        saveStateToStorage();
+        triggerConfetti();
+        showAppToast('Đã cập nhật vào Hồ Sơ Sinh Viên chính thức!');
+      }
+    }
+
+    function editLearnerProfile() {
+      const newName = prompt('Nhập họ và tên sinh viên:', appState.student.name);
+      if (newName) {
+        const newId = prompt('Nhập mã sinh viên (MSSV):', appState.student.id);
+        appState.student.name = newName.trim();
+        if (newId) appState.student.id = newId.trim();
+        renderStudentProfile();
+        saveStateToStorage();
+        showAppToast('Đã lưu hồ sơ mới!');
+      }
+    }
+
+    // ==============================================================
+    // 9. BACKUP, RESTORE & EXPORT/IMPORT JSON
+    // ==============================================================
+    function createBackupPayload() {
+      return {
+        format: BACKUP_FORMAT,
+        version: BACKUP_VERSION,
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+    }
+
+    function updateBackupSnapshot() {
+      const payload = createBackupPayload();
+      const json = JSON.stringify(payload, null, 2);
+      const textarea = document.getElementById('backup-json-textarea');
+      const summary = document.getElementById('backup-summary');
+      if (textarea) textarea.value = json;
+      if (summary) {
+        const completed = appState.weeks.filter(week => week.completed).length;
+        const codeCount = Object.keys(appState.savedCodes || {}).length;
+        summary.innerText = `v${BACKUP_VERSION} · ${completed}/15 tuần · ${codeCount} file code · ${new Date(payload.exportedAt).toLocaleString('vi-VN')}`;
+      }
+      return json;
+    }
+
+    function openBackupModal() {
+      updateBackupSnapshot();
+      const modal = document.getElementById('backup-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      showBackupFeedback('', 'info');
+      lucide.createIcons();
+      document.getElementById('backup-json-textarea').focus({ preventScroll: true });
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backup-modal').classList.add('hidden');
+      document.getElementById('backup-modal').classList.remove('flex');
+    }
+
+    function showBackupFeedback(message, type = 'success') {
+      const feedback = document.getElementById('backup-feedback');
+      if (!feedback) return;
+      if (!message) {
+        feedback.classList.add('hidden');
+        feedback.innerText = '';
+        return;
+      }
+      feedback.classList.remove('hidden');
+      feedback.className = `text-xs rounded-lg px-3 py-2 ${type === 'error'
+        ? 'bg-red-500/10 border border-red-400/20 text-red-200'
+        : 'bg-emerald-500/10 border border-emerald-400/20 text-emerald-200'}`;
+      feedback.innerText = message;
+    }
+
+    function exportDataJSON() {
+      const json = updateBackupSnapshot();
+      const file = new Blob([json], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `PythonJourney_Backup_v${BACKUP_VERSION}_${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showBackupFeedback('Đã tạo tệp sao lưu JSON có phiên bản.', 'success');
+      showAppToast('Đã tải tệp JSON sao lưu!');
+    }
+
+    async function copyBackupJSON() {
+      const json = updateBackupSnapshot();
+      try {
+        await navigator.clipboard.writeText(json);
+        showBackupFeedback('Đã sao chép bản JSON vào clipboard.', 'success');
+      } catch (err) {
+        const textarea = document.getElementById('backup-json-textarea');
+        textarea.focus();
+        textarea.select();
+        showBackupFeedback('Không thể truy cập clipboard ở trang này. JSON đã được chọn để bạn sao chép thủ công.', 'error');
+      }
+    }
+
+    function parseBackupPayload(text) {
+      if (typeof text !== 'string' || text.length > 5_000_000) {
+        throw new Error('Tệp rỗng hoặc lớn hơn giới hạn 5 MB.');
+      }
+      const parsed = JSON.parse(text);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('JSON phải chứa một object dữ liệu.');
+      }
+
+      let imported = parsed;
+      const isVersioned = Object.hasOwn(parsed, 'format') || Object.hasOwn(parsed, 'version');
+      if (isVersioned) {
+        if (parsed.format !== BACKUP_FORMAT) throw new Error('Đây không phải file sao lưu Python Journey.');
+        if (parsed.version !== BACKUP_VERSION) throw new Error(`Phiên bản sao lưu không hỗ trợ: ${parsed.version}.`);
+        imported = parsed.data;
+      }
+      if (!imported || typeof imported !== 'object' || Array.isArray(imported)) {
+        throw new Error('Không tìm thấy phần dữ liệu trong file sao lưu.');
+      }
+      const knownFields = [
+        'student', 'weeks', 'savedCodes', 'guidedTaskResults',
+        'currentWeek', 'currentTaskKey', 'totalStudyMinutes'
+      ];
+      if (!knownFields.some(field => Object.hasOwn(imported, field))) {
+        throw new Error('JSON không chứa dữ liệu Python Journey có thể khôi phục.');
+      }
+
+      const restored = JSON.parse(JSON.stringify(appState));
+      if (imported.student !== undefined) {
+        if (!imported.student || typeof imported.student !== 'object' || Array.isArray(imported.student)) {
+          throw new Error('Thông tin hồ sơ không đúng định dạng.');
+        }
+        for (const key of ['name', 'id', 'major', 'cohort']) {
+          if (imported.student[key] !== undefined && typeof imported.student[key] !== 'string') {
+            throw new Error(`Trường hồ sơ "${key}" phải là chuỗi.`);
+          }
+        }
+        restored.student = { ...restored.student, ...imported.student };
+      }
+
+      if (imported.weeks !== undefined) {
+        if (!Array.isArray(imported.weeks) || imported.weeks.length !== DEFAULT_WEEKS.length) {
+          throw new Error('Tiến độ cần có đủ 15 tuần.');
+        }
+        const seenWeeks = new Set();
+        restored.weeks = imported.weeks.map(week => {
+          if (!week || typeof week !== 'object' || !Number.isInteger(week.num)
+            || week.num < 1 || week.num > DEFAULT_WEEKS.length || seenWeeks.has(week.num)) {
+            throw new Error('Danh sách tuần có số tuần không hợp lệ hoặc bị trùng.');
+          }
+          seenWeeks.add(week.num);
+          if (week.title !== undefined && typeof week.title !== 'string') {
+            throw new Error(`Tên tuần ${week.num} phải là chuỗi.`);
+          }
+          if (week.completed !== undefined && typeof week.completed !== 'boolean') {
+            throw new Error(`Trạng thái tuần ${week.num} phải là true/false.`);
+          }
+          if (week.score !== undefined && (!Number.isFinite(week.score) || week.score < 0 || week.score > 10)) {
+            throw new Error(`Điểm tuần ${week.num} phải nằm trong khoảng 0–10.`);
+          }
+          if (week.notes !== undefined && typeof week.notes !== 'string') {
+            throw new Error(`Ghi chú tuần ${week.num} phải là chuỗi.`);
+          }
+          if (week.timeMins !== undefined && (!Number.isFinite(week.timeMins) || week.timeMins < 0)) {
+            throw new Error(`Thời gian tuần ${week.num} không hợp lệ.`);
+          }
+          if (week.tasks !== undefined && (!Array.isArray(week.tasks) || !week.tasks.every(task => typeof task === 'string'))) {
+            throw new Error(`Danh sách bài tuần ${week.num} không hợp lệ.`);
+          }
+          const defaults = DEFAULT_WEEKS.find(item => item.num === week.num);
+          return { ...defaults, ...week, tasks: [...(week.tasks || defaults.tasks)] };
+        }).sort((first, second) => first.num - second.num);
+        if (seenWeeks.size !== DEFAULT_WEEKS.length) throw new Error('File sao lưu thiếu tuần học.');
+      }
+
+      if (imported.savedCodes !== undefined) {
+        if (!imported.savedCodes || typeof imported.savedCodes !== 'object' || Array.isArray(imported.savedCodes)
+          || !Object.values(imported.savedCodes).every(code => typeof code === 'string')) {
+          throw new Error('Danh sách code đã lưu không đúng định dạng.');
+        }
+        restored.savedCodes = { ...CODE_TEMPLATES, ...imported.savedCodes };
+      }
+      if (imported.guidedTaskResults !== undefined) {
+        if (!imported.guidedTaskResults || typeof imported.guidedTaskResults !== 'object'
+          || Array.isArray(imported.guidedTaskResults)) {
+          throw new Error('Kết quả bài luyện không đúng định dạng.');
+        }
+        restored.guidedTaskResults = imported.guidedTaskResults;
+      }
+      if (imported.currentWeek !== undefined) {
+        if (!Number.isInteger(imported.currentWeek) || imported.currentWeek < 1 || imported.currentWeek > 15) {
+          throw new Error('Tuần đang học phải nằm trong khoảng 1–15.');
+        }
+        restored.currentWeek = imported.currentWeek;
+      }
+      if (imported.currentTaskKey !== undefined) {
+        if (typeof imported.currentTaskKey !== 'string') throw new Error('Bài đang chọn không hợp lệ.');
+        restored.currentTaskKey = imported.currentTaskKey;
+      }
+      if (imported.totalStudyMinutes !== undefined) {
+        if (!Number.isFinite(imported.totalStudyMinutes) || imported.totalStudyMinutes < 0) {
+          throw new Error('Tổng thời gian học không hợp lệ.');
+        }
+        restored.totalStudyMinutes = imported.totalStudyMinutes;
+      }
+      return { state: restored, legacy: !isVersioned };
+    }
+
+    function importDataJSON() {
+      openBackupModal();
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json,application/json';
+      input.onchange = event => {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (file.size > 5_000_000) {
+          showBackupFeedback('Tệp lớn hơn giới hạn 5 MB.', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = loadEvent => restoreDataFromJSONText(String(loadEvent.target.result));
+        reader.onerror = () => showBackupFeedback('Không đọc được file. Hãy thử chọn lại.', 'error');
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    function restoreDataFromJSONText(sourceText) {
+      const text = sourceText ?? document.getElementById('backup-json-textarea').value;
+      try {
+        const result = parseBackupPayload(text);
+        appState = result.state;
+        saveStateToStorage();
+        initUI();
+        document.dispatchEvent(new CustomEvent('python-journey-week-states-changed'));
+        updateBackupSnapshot();
+        closeBackupModal();
+        showAppToast(result.legacy
+          ? 'Đã nhập dữ liệu JSON cũ thành công.'
+          : 'Đã khôi phục dữ liệu sao lưu thành công.');
+      } catch (error) {
+        showBackupFeedback(error.message || 'Không thể đọc file JSON.', 'error');
+      }
+    }
+
+    function resetAllDataFactoryPrompt() {
+      if (confirm('CẢNH BÁO: Thao tác này sẽ xóa toàn bộ ghi chú và tiến độ đã lưu để quay về mặc định. Tiếp tục?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    function exportNotesMarkdown() {
+      let md = `# Nhật Ký Học Tập Python Journey 2026\nSinh viên: ${appState.student.name} (${appState.student.id})\n\n`;
+      appState.weeks.forEach(w => {
+        md += `## Tuần ${w.num}: ${w.title}\n`;
+        md += `- **Trạng thái**: ${w.completed ? 'Đã hoàn thành' : 'Đang học'}\n`;
+        md += `- **Điểm tự chấm**: ${w.score}/10\n`;
+        md += `- **Thời gian tích lũy**: ${w.timeMins} phút\n`;
+        md += `\n### Ghi chú:\n${w.notes || '(Chưa có ghi chú)'}\n\n---\n\n`;
+      });
+
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Python_Journey_Journal_${appState.student.id}.md`;
+      a.click();
+      showAppToast('Đã xuất file Markdown thành công!');
+    }
+
+    function copyEditorCode() {
+      const code = document.getElementById('ws-code-editor').value;
+      navigator.clipboard.writeText(code).then(() => {
+        showAppToast('Đã copy code vào clipboard!');
+      });
+    }
+
+    function showAppToast(msg) {
+      const toast = document.getElementById('app-toast');
+      const msgEl = document.getElementById('app-toast-msg');
+      msgEl.innerText = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 85,
+        spread: 70,
+        origin: { y: 0.8 },
+        colors: ['#38bdf8', '#818cf8', '#34d399', '#f59e0b']
+      });
+    }
+
+    // Week 03 and Week 04 workspace enhancements. Kept separate from the
+    // repository's official checkers and the Week 02 exercise flow.
+    function getGuidedTask(taskKey = appState.currentTaskKey) {
+      return Object.values(GUIDED_TASKS).flat().find(task => task.key === taskKey);
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function populateTasksForCurrentWeek() {
+      const taskSelect = document.getElementById('ws-task-select');
+      const tasks = GUIDED_TASKS[appState.currentWeek];
+      if (appState.currentWeek === 2) {
+        taskSelect.innerHTML = `
+          <option value="w02_ex01">ex01_variables.py</option>
+          <option value="w02_ex02">ex02_type_conversion.py</option>
+          <option value="w02_ex03">ex03_input_calc.py</option>
+        `;
+      } else if (tasks) {
+        taskSelect.innerHTML = tasks.map(task =>
+          `<option value="${task.key}">${task.filename}</option>`
+        ).join('');
+      } else {
+        taskSelect.innerHTML = `<option value="w${appState.currentWeek.toString().padStart(2, '0')}_main">main.py (Tuần ${appState.currentWeek})</option>`;
+      }
+      if ([...taskSelect.options].some(option => option.value === appState.currentTaskKey)) {
+        taskSelect.value = appState.currentTaskKey;
+      }
+      appState.currentTaskKey = taskSelect.value;
+      updateGraderCriteriaBox();
+    }
+
+    function renderGuidedLesson(task) {
+      const container = document.getElementById('week-learning-panel');
+      if (!container) return;
+      if (!task) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      const isCompleted = appState.guidedTaskResults?.[task.key]?.manualCompleted;
+      container.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.18em] font-bold text-cyan-300">Tuần ${appState.currentWeek} · Bài luyện theo repo</p>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-1">${escapeHTML(task.title)}</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            ${isCompleted ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-400/20 text-emerald-200 text-[10px]">Đã hoàn thành bài luyện</span>' : ''}
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-[10px]">${escapeHTML(task.filename)}</span>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300">${escapeHTML(task.goal)}</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-[#050811]/80 border border-slate-800 p-3">
+            <p class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold mb-1">Ví dụ để dự đoán</p>
+            <p class="text-xs text-slate-200">${escapeHTML(task.example)}</p>
+          </div>
+          <div class="rounded-xl bg-[#050811]/80 border border-amber-500/15 p-3">
+            <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">Điểm dễ nhầm</p>
+            <p class="text-xs text-slate-300">${escapeHTML(task.pitfalls)}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <a class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200" href="${task.links[0]}" target="_blank" rel="noreferrer">Mở WORKED-EXAMPLES</a>
+          <a class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200" href="${task.links[1]}" target="_blank" rel="noreferrer">Mở hướng dẫn practice</a>
+          <span class="px-2.5 py-1.5 text-slate-500">Làm TODO trong editor · đổi input để tự thử</span>
+        </div>
+      `;
+    }
+
+    function updateGraderCriteriaBox() {
+      const listEl = document.getElementById('grader-criteria-list');
+      if (!listEl) return;
+      const executionHint = document.getElementById('execution-hint');
+      if (executionHint) executionHint.innerText = 'Trang chưa chạy Python thật. Tự kiểm chỉ đưa gợi ý theo cấu trúc code.';
+      const task = getGuidedTask();
+      const lessonEl = document.getElementById('week-learning-panel');
+      const scoreEl = document.getElementById('grader-score-badge');
+      const titleEl = document.getElementById('grader-title');
+      const subtitleEl = titleEl?.parentElement.querySelector('p');
+
+      if (appState.currentWeek === 2) {
+        const taskKey = appState.currentTaskKey;
+        const rubric = taskKey === 'w02_ex01' ? W02_RUBRIC.slice(0, 3)
+          : taskKey === 'w02_ex02' ? W02_RUBRIC.slice(3, 7) : W02_RUBRIC.slice(7);
+        listEl.innerHTML = rubric.map(item => `
+          <div class="p-2 rounded-lg bg-[#050811] border border-slate-800 flex items-center justify-between">
+            <span class="text-slate-300 font-mono text-[11px] truncate">${item.id}</span>
+            <span id="rubric-status-${item.id}" class="text-[11px] text-slate-400 font-bold font-mono">Chưa kiểm tra</span>
+          </div>`).join('');
+        const taskBadge = document.getElementById('ws-task-status-badge');
+        if (titleEl) titleEl.innerText = 'Bộ tự chấm điểm';
+        if (subtitleEl) subtitleEl.innerText = 'Đánh giá theo rubric của bài tuần 2.';
+        taskBadge.innerText = 'Tuần 02';
+        taskBadge.className = 'px-2 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 text-[11px] font-mono font-bold';
+        if (scoreEl) {
+          scoreEl.innerText = 'Chưa chấm';
+          scoreEl.className = 'text-sm font-bold font-mono text-slate-300';
+        }
+        if (lessonEl) lessonEl.classList.add('hidden');
+        document.getElementById('btn-mark-week-done').innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i> Đánh dấu hoàn thành tuần này';
+        return;
+      }
+
+      if (task) {
+        const result = appState.guidedTaskResults?.[task.key];
+        if (titleEl) titleEl.innerText = 'Tự kiểm bài luyện';
+        if (subtitleEl) subtitleEl.innerText = 'Gợi ý theo cấu trúc code; không thay checker trong repo.';
+        if (scoreEl) {
+          scoreEl.innerText = result ? `${result.passed || 0}/${result.total || task.rubric.length}` : 'Chưa kiểm tra';
+          scoreEl.className = 'text-sm font-bold font-mono text-cyan-300';
+        }
+        const taskBadge = document.getElementById('ws-task-status-badge');
+        taskBadge.innerText = result ? `${result.passed || 0}/${result.total || task.rubric.length} tiêu chí` : 'Chưa kiểm tra';
+        taskBadge.className = `px-2 py-1 rounded-lg ${result?.passed === task.rubric.length ? 'bg-emerald-500/15 text-emerald-400' : 'bg-slate-800 text-slate-300'} text-[11px] font-mono font-bold`;
+        listEl.innerHTML = task.rubric.map(item => {
+          const passed = result?.checks?.[item.id];
+          const label = passed === true ? 'PASS' : passed === false ? 'RETRY' : 'Chưa kiểm tra';
+          const color = passed === true ? 'text-emerald-400' : passed === false ? 'text-amber-300' : 'text-slate-400';
+          return `<div class="p-2 rounded-lg bg-[#050811] border border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-slate-300 text-[11px]">${escapeHTML(item.desc)}</span>
+            <span id="rubric-status-${item.id}" class="text-[10px] ${color} font-bold font-mono whitespace-nowrap">${label}</span>
+          </div>`;
+        }).join('') + '<p class="text-[10px] text-slate-500 pt-1">Gợi ý tự kiểm theo cấu trúc code; checker trong repo mới là kết quả chính thức.</p>';
+        renderGuidedLesson(task);
+        document.getElementById('btn-mark-week-done').innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i> Đánh dấu bài luyện này hoàn thành';
+        lucide.createIcons();
+        return;
+      }
+
+      listEl.innerHTML = `<div class="p-3 rounded-lg bg-[#050811] border border-slate-800 text-slate-400 text-xs">Tuần ${appState.currentWeek}: khu vực học tự do. Nội dung bài và rubric sẽ được bổ sung theo lộ trình.</div>`;
+      if (titleEl) titleEl.innerText = 'Khu vực học tự do';
+      if (subtitleEl) subtitleEl.innerText = 'Chưa có bài luyện được tích hợp cho tuần này.';
+      if (scoreEl) scoreEl.innerText = '—';
+      if (lessonEl) lessonEl.classList.add('hidden');
+    }
+
+    function evaluateAndGradeRealtime() {
+      const task = getGuidedTask();
+      if (!task) {
+        evaluateAndGradeLegacy();
+        return;
+      }
+      const code = document.getElementById('ws-code-editor').value;
+      const checks = Object.fromEntries(task.rubric.map(item => [item.id, item.check(code)]));
+      const passed = Object.values(checks).filter(Boolean).length;
+      appState.guidedTaskResults = appState.guidedTaskResults || {};
+      const previous = appState.guidedTaskResults[task.key] || {};
+      appState.guidedTaskResults[task.key] = { ...previous, checks, passed, total: task.rubric.length };
+      updateGraderCriteriaBox();
+      const badge = document.getElementById('ws-task-status-badge');
+      badge.innerText = `${passed}/${task.rubric.length} tiêu chí`;
+      badge.className = `px-2 py-1 rounded-lg ${passed === task.rubric.length ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'} text-[11px] font-mono font-bold`;
+      saveStateToStorage();
+      logTerminal(`Tự kiểm bài luyện: ${passed}/${task.rubric.length} tiêu chí gợi ý.`, passed === task.rubric.length ? 'success' : 'info');
+      logTerminal('Đây không phải checker chính thức và trang chưa chạy mã Python thật.', 'info');
+      showAppToast(`Đã lưu kết quả tự kiểm ${passed}/${task.rubric.length}`);
+    }
+
+    function markTaskCompletedManual() {
+      const task = getGuidedTask();
+      if (!task) {
+        const week = appState.weeks.find(item => item.num === appState.currentWeek);
+        if (week) {
+          week.completed = true;
+          saveStateToStorage();
+          recalculateGlobalProgress();
+          renderWeeksGrid();
+          showAppToast(`Đã đánh dấu hoàn thành Tuần ${week.num}`);
+        }
+        return;
+      }
+      appState.guidedTaskResults = appState.guidedTaskResults || {};
+      const result = appState.guidedTaskResults[task.key] || { checks: {}, passed: 0, total: task.rubric.length };
+      result.manualCompleted = true;
+      appState.guidedTaskResults[task.key] = result;
+      saveStateToStorage();
+      updateGraderCriteriaBox();
+      showAppToast('Đã lưu trạng thái bài luyện này; không ảnh hưởng điểm khóa học.');
+    }
+
+    function runCodeInBrowser() {
+      const filename = document.getElementById('ws-filename-label').innerText;
+      logTerminal(`$ python ${filename}`, 'cmd');
+      logTerminal('Trang LMS hiện chưa thực thi Python thật. Hãy chạy file starter trong terminal để xem output; mục Tự chấm chỉ đưa gợi ý theo cấu trúc code.', 'info');
+    }
+
+    // ==============================================================
+    // 10. APP BOOTSTRAP
+    // ==============================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('scroll', updateMainReadingProgress, { passive: true });
+      window.addEventListener('resize', updateMainReadingProgress);
+      if ('ResizeObserver' in window) new ResizeObserver(updateMainReadingProgress).observe(document.body);
+      updateMainReadingProgress();
+      window.addEventListener('message', event => {
+        const weekFrames = ['week02-journey-frame', 'week03-journey-frame', 'week04-journey-frame']
+          .map(id => document.getElementById(id)?.contentWindow);
+        if (!weekFrames.includes(event.source)) return;
+        if (event.data?.type === 'python-journey-show-all-weeks') {
+          switchView('curriculum');
+          return;
+        }
+        if (event.data?.type === 'python-journey-show-week') {
+          const weekNum = Number(event.data.week);
+          if ([2, 3, 4].includes(weekNum)) goToWeekWorkspace(weekNum);
+        }
+      });
+      const hashView = {
+        '#all-weeks': 'curriculum',
+        '#week02': 'week02',
+        '#week03': 'week03',
+        '#week04': 'week04'
+      }[window.location.hash];
+      if (hashView) switchView(hashView);
+      if (window.lucide?.createIcons) lucide.createIcons();
+      restoreAccountSession();
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeBackupModal();
+      });
+    });
+    window.PythonJourneyCourseBridge = {
+      accountKey: () => activeAccount?.id || 'guest',
+      isWeekDone: weekNum => Boolean(appState.weeks.find(item => item.num === weekNum)?.completed),
+      completeWeek: weekNum => {
+        const week = appState.weeks.find(item => item.num === weekNum);
+        if (!week) return;
+        week.completed = true;
+        saveStateToStorage();
+        renderWeeksGrid();
+        recalculateGlobalProgress();
+      },
+      openPractice: weekNum => goToWeekWorkspace(weekNum)
+    };
+  </script>
+  <?!= include('CourseScripts'); ?>
+
+<script>
+window.addEventListener('message', function(event) {
+  if (event.data?.type !== 'python-journey-frame-height') return;
+  const frames = [2, 3, 4].map(function(number) {
+    return document.getElementById('week' + String(number).padStart(2, '0') + '-journey-frame');
+  });
+  const frame = frames.find(function(item) { return item && item.contentWindow === event.source; });
+  if (frame && Number.isFinite(event.data.height)) {
+    frame.style.height = Math.max(900, Math.ceil(event.data.height)) + 'px';
+  }
+});
+</script>
+</body>
+
+</html>

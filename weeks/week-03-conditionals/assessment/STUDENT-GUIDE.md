@@ -6,7 +6,7 @@
 
 Mở [README của tuần](../README.md), đọc notes, ví dụ và yêu cầu bài tập. Cài Python >=3.12 và mở Terminal ở thư mục gốc `python-journey`. Trên Windows có thể dùng `py`, trên macOS/Linux thường dùng `python3` thay cho `python`. Tải toàn bộ repository (ZIP hoặc Git), không chỉ một tệp `.py`.
 
-**Phạm vi checker:** practice/starter: ba lab; exercises và Decision Ticket riêng.
+**Phạm vi checker:** lệnh tự chấm exercises bên dưới chấm ba file bài tập chính; practice/starter gồm ba lab bổ sung; Decision Ticket có minh chứng riêng.
 
 **Hai hoạt động cần tự quan sát:** Kiểm ngưỡng điều kiện và guard trước khi quyết định. Thử ngưỡng 5/8/10 và đầu vào abc.
 
@@ -27,6 +27,18 @@ python -m assessment selfcheck --week 03 --acknowledge-local-code
 ```
 
 `--acknowledge-local-code` nghĩa là bạn xác nhận chỉ chạy code **của mình hoặc đáng tin** tại máy cá nhân. Không có sandbox an toàn để chấm bài của người lạ. Checkers có thể thực thi/import mã sinh viên. 
+
+## 3a. Tự chấm điểm exercises
+
+Từ gốc repository, chạy:
+
+```bash
+python scripts/grade_week_exercises.py --week 03
+```
+
+Rubric 10 điểm kiểm ba file trong `weeks/week-03-conditionals/exercises/` với input thường, biên và không hợp lệ. Chi tiết được lưu tại `.learner-output/week03-exercises-result.json`. Đây là điểm tự luyện theo các case công khai, không phải điểm học phần. Lệnh chạy code trong exercises tại máy hiện tại; chỉ dùng với bài của bạn hoặc code bạn tin cậy, vì subprocess không phải sandbox.
+
+Báo cáo chấm exercises có `earned`, `maximum` và `official_score: null`; nó khác báo cáo PASS/RETRY của lệnh `assessment selfcheck` bên trên.
 
 Nếu chưa cập nhật CLI mới, dùng lệnh checker sinh viên **có thật** của tuần:
 

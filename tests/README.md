@@ -10,6 +10,8 @@ Thư mục `tests/` chứa **các bài kiểm thử tự động do nhóm bảo 
 |---|---|---|
 | Kiểm thử cấu trúc khóa học | `tests/test_course_structure.py`, `tests/test_week_owned_checks.py` | Kiểm tra thư mục, tài liệu, đường dẫn và quy ước dùng chung |
 | Kiểm thử học liệu | `tests/test_week*_guided_practice.py` và các file `tests/test_week*.py` khác | Xác nhận ví dụ chạy được, lời giải tham khảo đúng với các trường hợp đã định nghĩa và liên kết tài liệu tồn tại |
+| Kiểm tra lời giải tham khảo | `tests/test_week_solution_checks.py` | Gọi checker chính thức của `solutions/` tuần 02, 03 và 04 như một phần của `pytest` |
+| Kiểm tra bộ chấm exercises | `tests/test_week_exercise_grader.py` | Kiểm tra liên kết rubric/test JSON và giao thức chạy code tuần 03–04 |
 | Kiểm thử thành phần dùng chung | Các file kiểm thử và tiện ích trong `tests/` | Xác nhận hành vi của các công cụ, dữ liệu mẫu và giao diện tích hợp nội bộ |
 | Kiểm thử theo tuần | `weeks/<week>/checks/` hoặc thư mục kiểm thử của từng tuần | Kiểm tra những yêu cầu thuộc riêng bài học hoặc tuần đó |
 | Bộ tự luyện | `review/`, `weeks/<week>/practice/` | Kiểm trực tiếp mã sinh viên khi người học chủ động chọn chế độ thích hợp |

@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -35,6 +37,9 @@ jobs:
 
       - name: Run maintainer tests
         run: pytest
+
+      - name: Score Week 03 and Week 04 exercises (formative)
+        run: python scripts/grade_week_exercises.py --week all
 
       - name: Lint maintainer code
         run: ruff check scripts tests assessment projects/vuacoc-bot-journey weeks/week-02-variables-types/assessment/core-exercises

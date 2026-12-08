@@ -45,11 +45,24 @@ Mở `.learner-output/week02-journey.html`. Hỗ trợ gợi ý ba mức, điể
 
 ## Tự chấm chính bài tập gốc Week 02
 
-**[Folder core-exercises Week 02](../weeks/week-02-variables-types/assessment/core-exercises/README.md)**: đọc ba file `exercises/` gốc và 10 TODO bắt buộc, cho tối đa 10 điểm tự luyện. Không tính `practice/`, mini-project hoặc thử thách; không thay rubric chính thức.
+**[Folder core-exercises Week 02](../weeks/week-02-variables-types/assessment/core-exercises/README.md)**: đọc ba file `exercises/` gốc và 10 TODO bắt buộc, cho tối đa 10 điểm tự luyện. Không tính `practice/`, mini-project hoặc thử thách; không thay rubric chính thức. Week 03 và 04 dùng rubric/test JSON riêng theo từng exercise; lệnh `grade` chung bên dưới kết nối cả ba bộ chấm.
 
 ```bash
 python weeks/week-02-variables-types/assessment/core-exercises/autograde_w02.py --student
 ```
+
+### Chấm liên tiếp Week 02–04 trong một lệnh
+
+Tại thư mục gốc repository, dùng CLI chung. Lệnh gọi grader gốc của Week 02 và rubric/test bank của Week 03/04; mỗi tuần được tính riêng trên thang 10.
+
+```bash
+python -m assessment grade --week 02 --acknowledge-local-code
+python -m assessment grade --week 03 --acknowledge-local-code
+python -m assessment grade --week 04 --acknowledge-local-code
+python -m assessment grade --week all --acknowledge-local-code
+```
+
+`all` chấm ba thư mục bài tập hiện có trong workspace. Week 02 tạo HTML trong `weeks/week-02-variables-types/assessment/core-exercises/reports/` và JSON trong `.learner-output/`; Week 03/04 tạo JSON trong `.learner-output/`. `--submission` chỉ được hỗ trợ cho Week 02. Vì các grader thực thi Python của bài tập ngay trên máy, chỉ chấm code của chính bạn hoặc code bạn đã kiểm tra và tin cậy; cờ xác nhận này không tạo sandbox.
 
 ## Tự kiểm các tuần còn lại
 

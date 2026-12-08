@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "week": "W04",
+  "total_points": 10,
+  "assessment_type": "formative",
+  "policy": "Chấm các TODO bắt buộc trong bốn file exercises; không cộng điểm thử thách.",
+  "tasks": [
+    {
+      "file": "ex01_indexing.py",
+      "title": "Bài 01 — Indexing và slicing",
+      "criteria": [
+        {"id": "W04.EX01.INDEX", "title": "Truy cập ký tự đầu, cuối và 5 ký tự đầu", "points": 0.75, "cases": ["w04-index"], "requires_ast": ["negative_index"]},
+        {"id": "W04.EX01.SLICE", "title": "Cắt chuỗi, đảo chuỗi và lấy ký tự cách quãng", "points": 0.75, "cases": ["w04-slice"], "requires_ast": ["slice", "reverse_slice"]},
+        {"id": "W04.EX01.IDENTITY", "title": "Tách các phần từ chuỗi CCCD", "points": 0.5, "cases": ["w04-identity"], "requires_ast": ["call:input", "slice"]}
+      ]
+    },
+    {
+      "file": "ex02_methods.py",
+      "title": "Bài 02 — String methods",
+      "criteria": [
+        {"id": "W04.EX02.EMAIL", "title": "Chuẩn hóa email bằng strip và lower", "points": 0.75, "cases": ["w04-email"], "requires_ast": ["call:strip", "call:lower"]},
+        {"id": "W04.EX02.TRANSFORM", "title": "Title case, đếm và thay thế chuỗi", "points": 1.0, "cases": ["w04-methods"], "requires_ast": ["call:title", "call:count", "call:replace"]},
+        {"id": "W04.EX02.NAME", "title": "Tách họ và tên từ input", "points": 0.75, "cases": ["w04-name"], "requires_ast": ["call:input", "call:split"]},
+        {"id": "W04.EX02.EXTENSION", "title": "Chỉ chấp nhận đuôi .py, .txt và .csv", "points": 0.5, "cases": ["w04-file-valid", "w04-file-invalid"], "requires_ast": ["call:input", "call:endswith"]}
+      ]
+    },
+    {
+      "file": "ex03_fstrings.py",
+      "title": "Bài 03 — f-string formatting",
+      "criteria": [
+        {"id": "W04.EX03.STUDENT", "title": "Định dạng điểm trung bình hai chữ số", "points": 0.75, "cases": ["w04-student-summary"], "requires_ast": ["fstring", "format:2f"]},
+        {"id": "W04.EX03.TABLE", "title": "Bảng cửu chương 5 có đủ dòng và căn cột", "points": 1.0, "cases": ["w04-table"], "requires_ast": ["fstring", "format:width"]},
+        {"id": "W04.EX03.INVOICE", "title": "Hóa đơn có đủ sản phẩm, giá và tổng", "points": 1.25, "cases": ["w04-invoice"], "requires_ast": ["fstring", "format:width"]}
+      ]
+    },
+    {
+      "file": "ex04_regex_mini_lab.py",
+      "title": "Bài 04 — Regex mini-lab",
+      "criteria": [
+        {"id": "W04.EX04.FINDALL", "title": "Tìm mọi mã PJ có ba chữ số", "points": 0.75, "cases": ["w04-regex-codes"], "requires_ast": ["call:findall"]},
+        {"id": "W04.EX04.SEARCH", "title": "Tìm chuỗi số đầu tiên", "points": 0.75, "cases": ["w04-regex-number"], "requires_ast": ["call:search"]},
+        {"id": "W04.EX04.FULLMATCH", "title": "Khớp toàn chuỗi mã tuần W + hai chữ số", "points": 0.5, "cases": ["w04-regex-week"], "requires_ast": ["call:fullmatch"]}
+      ]
+    }
+  ]
+}

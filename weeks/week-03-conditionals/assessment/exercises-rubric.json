@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "week": "W03",
+  "total_points": 10,
+  "assessment_type": "formative",
+  "policy": "Chấm 11 tiêu chí bắt buộc của ba file exercises; không cộng điểm thử thách.",
+  "tasks": [
+    {
+      "file": "ex01_if_else.py",
+      "title": "Bài 01 — if/elif/else",
+      "criteria": [
+        {"id": "W03.EX01.AGE", "title": "Phân loại tuổi và từ chối tuổi ngoài khoảng", "points": 0.75, "cases": ["w03-age-child", "w03-age-invalid"]},
+        {"id": "W03.EX01.SCORE", "title": "Xếp loại điểm đúng ngưỡng", "points": 0.75, "cases": ["w03-score-excellent", "w03-score-boundary", "w03-score-invalid"]},
+        {"id": "W03.EX01.LEAP", "title": "Năm nhuận theo quy tắc 4/100/400", "points": 0.75, "cases": ["w03-leap-400", "w03-leap-century", "w03-leap-common"]},
+        {"id": "W03.EX01.MAX", "title": "Tìm số lớn nhất trong ba số", "points": 0.75, "cases": ["w03-max-negative", "w03-max-tie"]}
+      ]
+    },
+    {
+      "file": "ex02_logical.py",
+      "title": "Bài 02 — Boolean và logic",
+      "criteria": [
+        {"id": "W03.EX02.DRIVE", "title": "Điều kiện lái xe", "points": 0.75, "cases": ["w03-drive-allow", "w03-drive-not-alert"]},
+        {"id": "W03.EX02.TRIANGLE", "title": "Kiểm tra và phân loại tam giác", "points": 0.75, "cases": ["w03-triangle-equilateral", "w03-triangle-degenerate"]},
+        {"id": "W03.EX02.PASSWORD", "title": "Kiểm tra mật khẩu mạnh", "points": 0.75, "cases": ["w03-password-strong", "w03-password-weak"]},
+        {"id": "W03.EX02.FIZZBUZZ", "title": "FizzBuzz, xét trường hợp chia hết cho cả hai trước", "points": 0.75, "cases": ["w03-fizzbuzz-15", "w03-fizzbuzz-3", "w03-fizzbuzz-5"]}
+      ]
+    },
+    {
+      "file": "ex03_nested.py",
+      "title": "Bài 03 — Guard và điều kiện lồng",
+      "criteria": [
+        {"id": "W03.EX03.ATM", "title": "ATM: số dư, số tiền và bội số 50.000", "points": 1.5, "cases": ["w03-atm-success", "w03-atm-insufficient", "w03-atm-denomination", "w03-atm-negative-balance"]},
+        {"id": "W03.EX03.BMI", "title": "Tính BMI và phân loại theo ngưỡng bài học", "points": 1.25, "cases": ["w03-bmi-normal", "w03-bmi-overweight", "w03-bmi-invalid-height"]},
+        {"id": "W03.EX03.TICKET", "title": "Giá vé: phụ thu cuối tuần và mức giảm ưu tiên", "points": 1.25, "cases": ["w03-ticket-vip-weekend", "w03-ticket-child", "w03-ticket-invalid"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "week": "W04",
+  "cases": [
+    {"id": "w04-index", "file": "ex01_indexing.py", "stdin": "001099012345\nracecar\n", "regex": ["(?m)^(?:.*?:\\s*)?P\\s*$", "(?m)^(?:.*?:\\s*)?y\\s*$", "(?m)^(?:.*?:\\s*)?Pytho\\s*$"]},
+    {"id": "w04-slice", "file": "ex01_indexing.py", "stdin": "001099012345\nracecar\n", "contains": ["Journey", "yenruoJ nohtyP", "Pto ore"]},
+    {"id": "w04-identity", "file": "ex01_indexing.py", "stdin": "001099012345\nracecar\n", "contains": ["Tỉnh: 00", "Giới tính: 1", "Năm sinh: 09"]},
+
+    {"id": "w04-email", "file": "ex02_methods.py", "stdin": "Nguyễn Văn An\nlesson.py\nabc\n3\n", "contains": ["user@example.com"]},
+    {"id": "w04-methods", "file": "ex02_methods.py", "stdin": "Nguyễn Văn An\nlesson.py\nabc\n3\n", "contains": ["Hello World Python Programming", "PYTHON"], "regex": ["(?im)^(?:.*(?:số lần|count).*\\b4|\\s*4)\\s*$"]},
+    {"id": "w04-name", "file": "ex02_methods.py", "stdin": "Nguyễn Văn An\nlesson.py\nabc\n3\n", "contains": ["Nguyễn", "An"]},
+    {"id": "w04-file-valid", "file": "ex02_methods.py", "stdin": "Nguyễn Văn An\nlesson.py\nabc\n3\n", "regex": ["True"]},
+    {"id": "w04-file-invalid", "file": "ex02_methods.py", "stdin": "Nguyễn Văn An\nlesson.exe\nabc\n3\n", "regex": ["False"]},
+
+    {"id": "w04-student-summary", "file": "ex03_fstrings.py", "stdin": "40\n", "contains": ["Học sinh An, 20 tuổi, điểm TB: 8.57"]},
+    {"id": "w04-table", "file": "ex03_fstrings.py", "stdin": "40\n", "regex": ["(?m)^5\\s+x\\s+1\\s+=\\s+5\\s*$", "(?m)^5\\s+x\\s+10\\s+=\\s+50\\s*$"]},
+    {"id": "w04-invoice", "file": "ex03_fstrings.py", "stdin": "40\n", "contains": ["Cà phê", "35,000", "Bánh mì", "25,000", "Nước suối", "10,000", "70,000"]},
+
+    {"id": "w04-regex-codes", "file": "ex04_regex_mini_lab.py", "stdin": "", "contains": ["PJ-101", "PJ-205"], "not_contains": ["XX-999"]},
+    {"id": "w04-regex-number", "file": "ex04_regex_mini_lab.py", "stdin": "", "regex": ["(?m)^(?!.*PJ-).*\\b101\\b.*$"]},
+    {"id": "w04-regex-week", "file": "ex04_regex_mini_lab.py", "stdin": "", "regex": ["(?m)^True\\s*$"]}
+  ]
+}

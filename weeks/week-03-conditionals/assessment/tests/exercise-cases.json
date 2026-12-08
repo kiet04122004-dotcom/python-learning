@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "week": "W03",
+  "cases": [
+    {"id": "w03-age-child", "file": "ex01_if_else.py", "stdin": "12\n8\n2024\n1\n2\n3\n", "contains": ["Thiếu nhi"]},
+    {"id": "w03-age-invalid", "file": "ex01_if_else.py", "stdin": "121\n8\n2024\n1\n2\n3\n", "contains": ["Tuổi không hợp lệ"]},
+    {"id": "w03-score-excellent", "file": "ex01_if_else.py", "stdin": "20\n9\n2024\n1\n2\n3\n", "contains": ["Xuất sắc"]},
+    {"id": "w03-score-boundary", "file": "ex01_if_else.py", "stdin": "20\n6.5\n2024\n1\n2\n3\n", "contains": ["Khá"]},
+    {"id": "w03-score-invalid", "file": "ex01_if_else.py", "stdin": "20\n11\n2024\n1\n2\n3\n", "contains": ["Điểm không hợp lệ"]},
+    {"id": "w03-leap-400", "file": "ex01_if_else.py", "stdin": "20\n8\n2000\n1\n2\n3\n", "contains": ["2000 là năm nhuận"]},
+    {"id": "w03-leap-century", "file": "ex01_if_else.py", "stdin": "20\n8\n1900\n1\n2\n3\n", "contains": ["1900 không phải năm nhuận"]},
+    {"id": "w03-leap-common", "file": "ex01_if_else.py", "stdin": "20\n8\n2023\n1\n2\n3\n", "contains": ["2023 không phải năm nhuận"]},
+    {"id": "w03-max-negative", "file": "ex01_if_else.py", "stdin": "20\n8\n2024\n-5\n-2\n-9\n", "contains": ["Số lớn nhất: -2"]},
+    {"id": "w03-max-tie", "file": "ex01_if_else.py", "stdin": "20\n8\n2024\n5\n5\n2\n", "contains": ["Số lớn nhất: 5"]},
+
+    {"id": "w03-drive-allow", "file": "ex02_logical.py", "stdin": "18\ny\ny\n3\n3\n3\nAbcdefg1\n15\n", "contains": ["Đủ điều kiện lái xe"]},
+    {"id": "w03-drive-not-alert", "file": "ex02_logical.py", "stdin": "18\ny\nn\n3\n3\n3\nAbcdefg1\n15\n", "contains": ["Chưa đủ điều kiện lái xe"]},
+    {"id": "w03-triangle-equilateral", "file": "ex02_logical.py", "stdin": "18\ny\ny\n4\n4\n4\nAbcdefg1\n15\n", "contains": ["Tam giác đều"]},
+    {"id": "w03-triangle-degenerate", "file": "ex02_logical.py", "stdin": "18\ny\ny\n1\n2\n3\nAbcdefg1\n15\n", "contains": ["Không tạo thành tam giác"]},
+    {"id": "w03-password-strong", "file": "ex02_logical.py", "stdin": "18\ny\ny\n3\n3\n3\nAbcdefg1\n15\n", "contains": ["Mật khẩu mạnh"]},
+    {"id": "w03-password-weak", "file": "ex02_logical.py", "stdin": "18\ny\ny\n3\n3\n3\nabcdefg\n15\n", "contains": ["Mật khẩu chưa đủ mạnh"]},
+    {"id": "w03-fizzbuzz-15", "file": "ex02_logical.py", "stdin": "18\ny\ny\n3\n3\n3\nAbcdefg1\n15\n", "regex": ["(?m)^.*\\bFizzBuzz\\s*$"]},
+    {"id": "w03-fizzbuzz-3", "file": "ex02_logical.py", "stdin": "18\ny\ny\n3\n3\n3\nAbcdefg1\n9\n", "regex": ["(?m)^.*\\bFizz\\s*$"]},
+    {"id": "w03-fizzbuzz-5", "file": "ex02_logical.py", "stdin": "18\ny\ny\n3\n3\n3\nAbcdefg1\n10\n", "regex": ["(?m)^.*\\bBuzz\\s*$"]},
+
+    {"id": "w03-atm-success", "file": "ex03_nested.py", "stdin": "200000\n100000\n1.75\n70\nvip\ncuoi_tuan\n20\n", "contains": ["Giao dịch thành công"]},
+    {"id": "w03-atm-insufficient", "file": "ex03_nested.py", "stdin": "100000\n150000\n1.75\n70\nvip\nthuong\n20\n", "contains": ["Không đủ số dư"]},
+    {"id": "w03-atm-denomination", "file": "ex03_nested.py", "stdin": "200000\n75000\n1.75\n70\nvip\nthuong\n20\n", "contains": ["Số tiền phải là bội số 50,000"]},
+    {"id": "w03-atm-negative-balance", "file": "ex03_nested.py", "stdin": "-1\n50000\n1.75\n70\nvip\nthuong\n20\n", "contains": ["Số dư không hợp lệ"]},
+    {"id": "w03-bmi-normal", "file": "ex03_nested.py", "stdin": "200000\n100000\n1.75\n70\nvip\nthuong\n20\n", "contains": ["BMI: 22.9", "Bình thường"]},
+    {"id": "w03-bmi-overweight", "file": "ex03_nested.py", "stdin": "200000\n100000\n1.75\n85\nvip\nthuong\n20\n", "contains": ["BMI: 27.8", "Thừa cân"]},
+    {"id": "w03-bmi-invalid-height", "file": "ex03_nested.py", "stdin": "200000\n100000\n0\n70\nvip\nthuong\n20\n", "contains": ["Chiều cao phải lớn hơn 0"]},
+    {"id": "w03-ticket-vip-weekend", "file": "ex03_nested.py", "stdin": "200000\n100000\n1.75\n70\nvip\ncuoi_tuan\n20\n", "contains": ["Giá vé cuối cùng: 124,800 VND"]},
+    {"id": "w03-ticket-child", "file": "ex03_nested.py", "stdin": "200000\n100000\n1.75\n70\nthuong\nthuong\n10\n", "contains": ["Giá vé cuối cùng: 40,000 VND"]},
+    {"id": "w03-ticket-invalid", "file": "ex03_nested.py", "stdin": "200000\n100000\n1.75\n70\nxx\nthuong\n20\n", "contains": ["Thông tin vé không hợp lệ"]}
+  ]
+}

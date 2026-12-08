@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Studio thực hành Python tuần 4: indexing, string methods, f-string và regex.">
+  <title>Tuần 04 · Strings Studio | Python Journey</title>
+  <link rel="stylesheet" href="../../week-studio.css?v=font-tabs-20261130">
+</head>
+<body class="week-studio-page">
+  <div class="studio-reading-progress" aria-hidden="true"><span></span></div>
+  <main class="studio-wrap">
+    <header class="studio-topbar studio-enter">
+      <div class="studio-page-label"><span class="studio-brand-dot" aria-hidden="true"></span>Python Journey · Week 04 Studio</div>
+    </header>
+    <nav class="studio-track-nav" aria-label="Chuyển giữa các tuần học">
+      <a href="../../week-02-variables-types/html/week02-journey.html"><b>W02</b> Biến &amp; kiểu</a>
+      <a href="../../week-03-conditionals/html/week03-journey.html"><b>W03</b> Điều kiện</a>
+      <a href="#overview" aria-current="page"><b>W04</b> Chuỗi &amp; regex</a>
+      <a href="../../../index.html#all-weeks" target="_top" data-all-weeks>Tất cả tuần ↗</a>
+    </nav>
+    <section class="studio-hero studio-enter" id="overview">
+      <div class="studio-eyebrow">Python Journey · Tuần 04 · Interactive Lab</div><h1>Đọc, chuẩn hóa và tìm mẫu trong text.</h1>
+      <p>Thực hành indexing, slicing, string methods và f-string; dùng regex khi cần mô tả một pattern cụ thể.</p>
+      <div class="studio-metrics"><div class="studio-metric"><span>Chủ đề chính</span><strong>04</strong></div><div class="studio-metric"><span>Bài tập gốc</span><strong>04</strong></div><div class="studio-metric"><span>Regex lab</span><strong>Live</strong></div><div class="studio-metric"><span>Test cases</span><strong>14</strong></div></div>
+      <div class="studio-hero-accent" aria-hidden="true"></div>
+    </section>
+    <nav class="studio-nav" aria-label="Điều hướng nội dung tuần 4"><a href="#overview" aria-current="location">Tổng quan</a><a href="#indexing">Index &amp; slice</a><a href="#methods">String methods</a><a href="#format">f-string</a><a href="#regex">Regex mini-lab</a><a href="#resources">Tài liệu tuần</a></nav>
+    <section class="studio-section" id="indexing">
+      <div class="studio-section-head"><div><span class="studio-kicker">01 · POSITION &amp; SLICE</span><h2>Indexing và slicing</h2><p>Quan sát index dương, index âm và cách slice lấy một đoạn chuỗi.</p></div><a class="studio-code-link" href="../exercises/ex01_indexing.py" target="_blank" rel="noreferrer">Mở ex01_indexing.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">String explorer</span><span>01</span></div><h3>Chọn vị trí và đoạn text</h3><p>Index vượt ngoài chuỗi sẽ được báo rõ; slice dùng cận cuối không bao gồm.</p><label class="studio-field">Chuỗi cần khám phá<input id="explore-text" type="text" value="Python Journey"></label><div class="studio-fields"><label class="studio-field">Index<input id="explore-index" type="number" value="0"></label><label class="studio-field">Slice bắt đầu<input id="slice-start" type="number" value="0"></label><label class="studio-field">Slice kết thúc<input id="slice-end" type="number" value="6"></label></div><button class="studio-back" type="button" onclick="exploreString()">Xem kết quả</button><output class="studio-output" id="explore-out" aria-live="polite">Kết quả sẽ hiển thị tại đây.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Palindrome</span><span>02</span></div><h3>Đối xứng sau khi chuẩn hóa</h3><p>Bỏ khoảng trắng, chuyển về chữ thường rồi so sánh chuỗi xuôi và ngược.</p><label class="studio-field">Một từ hoặc câu<input id="palindrome-text" type="text" value="Able was I ere I saw Elba"></label><button class="studio-back" type="button" onclick="checkPalindrome()">Kiểm tra đối xứng</button><output class="studio-output" id="palindrome-out" aria-live="polite">Thử câu có dấu cách và chữ hoa.</output></article>
+      </div>
+    </section>
+    <section class="studio-section" id="methods">
+      <div class="studio-section-head"><div><span class="studio-kicker">02 · CLEAN &amp; TRANSFORM</span><h2>String methods</h2><p>Ưu tiên các method có sẵn khi bài toán là chuẩn hóa, tách từ, đếm hoặc thay thế.</p></div><a class="studio-code-link" href="../exercises/ex02_methods.py" target="_blank" rel="noreferrer">Mở ex02_methods.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Email normalization</span><span>03</span></div><h3>strip · lower</h3><p>Chuẩn hóa khoảng trắng ngoài và chữ hoa/thường cho ví dụ lớp học.</p><label class="studio-field">Email<input id="email-text" type="text" value="  Student@Example.COM "></label><button class="studio-back" type="button" onclick="normalizeEmail()">Chuẩn hóa</button><output class="studio-output" id="email-out" aria-live="polite">student@example.com</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Word counter</span><span>04</span></div><h3>split · count · replace</h3><p>Đếm các từ đúng bằng <code>python</code>; từ <code>pythonic</code> không được tính trùng.</p><label class="studio-field">Đoạn văn<input id="words-text" type="text" value="Python is fun; python is useful, pythonic too."></label><button class="studio-back" type="button" onclick="analyzeWords()">Phân tích text</button><output class="studio-output" id="words-out" aria-live="polite">Nhập text để phân tích.</output></article>
+      </div>
+    </section>
+    <section class="studio-section" id="format">
+      <div class="studio-section-head"><div><span class="studio-kicker">03 · FORMAT OUTPUT</span><h2>f-string</h2><p>Chèn biến vào chuỗi và định dạng số thập phân cho kết quả dễ đọc.</p></div><a class="studio-code-link" href="../exercises/ex03_fstrings.py" target="_blank" rel="noreferrer">Mở ex03_fstrings.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Phiếu học tập</span><span>05</span></div><h3>Định dạng thông tin</h3><p>Tạo một đoạn báo cáo ngắn bằng dữ liệu đầu vào và f-string trong Python tương đương.</p><div class="studio-fields"><label class="studio-field">Tên<input id="student-name" value="Linh"></label><label class="studio-field">Điểm<input id="student-score" type="number" min="0" max="10" step="0.1" value="8.5"></label></div><button class="studio-back" type="button" onclick="formatStudent()">Tạo báo cáo</button><output class="studio-output" id="student-out" aria-live="polite">Báo cáo sẽ xuất hiện tại đây.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Progress bar</span><span>06</span></div><h3>Tiến độ 20 ký tự</h3><p>Chặn giá trị về khoảng hợp lệ rồi biểu diễn tiến độ bằng thanh ký tự.</p><label class="studio-field">Phần trăm hoàn thành<input id="progress-value" type="number" min="-100" max="200" value="65"></label><button class="studio-back" type="button" onclick="renderProgress()">Vẽ tiến độ</button><output class="studio-output" id="progress-out" aria-live="polite">Tiến độ sẽ hiển thị ở đây.</output></article>
+      </div>
+    </section>
+    <section class="studio-section" id="regex">
+      <div class="studio-section-head"><div><span class="studio-kicker">04 · REGEX MINI-LAB</span><h2>Tìm mẫu với regex</h2><p>So sánh <code>findall</code>, <code>search</code> và <code>fullmatch</code>; pattern dưới đây là ví dụ học tập.</p></div><a class="studio-code-link" href="../exercises/ex04_regex_mini_lab.py" target="_blank" rel="noreferrer">Mở ex04_regex_mini_lab.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">findall</span><span>07</span></div><h3>Tìm tất cả mã khóa học</h3><p>Pattern minh họa mã <code>PJ-101</code> theo bài tập; không phải chuẩn mã phổ quát.</p><label class="studio-field">Văn bản<input id="ticket-text" value="Tickets PJ-101 and PJ-205 are open; XX-999 is unrelated."></label><button class="studio-back" type="button" onclick="findTickets()">Tìm mã</button><output class="studio-output" id="ticket-out" aria-live="polite">Các mã tìm được sẽ hiện ở đây.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">search · fullmatch</span><span>08</span></div><h3>Tìm số và xác thực toàn chuỗi</h3><p><code>search</code> tìm bên trong text, còn <code>fullmatch</code> yêu cầu cả chuỗi khớp.</p><div class="studio-fields"><label class="studio-field">Text cần tìm số<input id="number-text" value="Room 204 is ready"></label><label class="studio-field">Mã tuần (W + 2 số)<input id="week-code" value="W04"></label></div><button class="studio-back" type="button" onclick="checkPatterns()">Chạy mini-lab</button><output class="studio-output" id="pattern-out" aria-live="polite">Thử W4 và W04 để so sánh.</output></article>
+      </div>
+      <p class="studio-note" style="margin-top:14px">Các regex ở đây là pattern đơn giản để luyện kỹ thuật. Chúng không nhằm xác thực email, số điện thoại hay mã thật trong mọi hệ thống.</p>
+    </section>
+    <section class="studio-section" id="resources">
+      <div class="studio-section-head"><div><span class="studio-kicker">KEEP LEARNING</span><h2>Tài liệu tuần 4</h2><p>Tiếp tục với ví dụ có hướng dẫn, practice labs và mini-project Text Analyzer.</p></div></div>
+      <div class="studio-card"><div class="studio-grid"><a class="studio-code-link" href="../README.md">README · learning outcomes ↗</a><a class="studio-code-link" href="../notes.md">Ghi chú bài học ↗</a><a class="studio-code-link" href="../practice/README.md">Practice labs ↗</a><a class="studio-code-link" href="../checks/README.md">Machine check ↗</a><a class="studio-code-link" href="../mini-project/README.md">Text Analyzer ↗</a><a class="studio-code-link" href="../WORKED-EXAMPLES.md">Worked examples ↗</a></div></div>
+    </section>
+    <footer class="studio-footer"><span>Python Journey · Tuần 04</span><span>Methods trước, regex khi pattern cần thiết.</span><a class="studio-code-link" href="../exercises/">Mở thư mục exercises ↗</a></footer>
+  </main>
+  <script>
+    (() => {
+      const link = document.querySelector('[data-all-weeks]');
+      const nav = document.querySelector('.studio-track-nav');
+      const navLinks = nav.querySelectorAll('a[href]');
+      const indicator = document.createElement('span');
+      indicator.className = 'week-tab-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      nav.append(indicator);
+      const moveIndicator = (item) => {
+        if (!item) return;
+        indicator.style.width = `${item.offsetWidth}px`;
+        indicator.style.height = `${item.offsetHeight}px`;
+        indicator.style.transform = `translate(${item.offsetLeft}px,${item.offsetTop}px)`;
+      };
+      moveIndicator(nav.querySelector('a[aria-current="page"]'));
+      requestAnimationFrame(() => indicator.classList.add('is-ready'));
+      window.addEventListener('resize', () => moveIndicator(nav.querySelector('.week-nav-target') || nav.querySelector('a[aria-current="page"]')));
+      navLinks.forEach((item) => item.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        nav.querySelector('.week-nav-target')?.classList.remove('week-nav-target');
+        item.classList.add('week-nav-target');
+        moveIndicator(item);
+        const url = new URL(item.href, location.href);
+        if (item === link) {
+          event.preventDefault();
+          window.setTimeout(() => {
+            if (window.parent === window) location.href = url.href;
+            else window.parent.postMessage({ type: 'python-journey-show-all-weeks' }, window.location.origin);
+          }, 400);
+          return;
+        }
+        if (url.origin !== location.origin || url.pathname === location.pathname || url.hash) return;
+        event.preventDefault();
+        try { sessionStorage.setItem('python-journey-week-target', url.pathname); } catch (_) {}
+        window.setTimeout(() => { location.href = url.href; }, 400);
+      }));
+    })();
+  </script>
+  <script>
+    (() => {
+      const progress = document.querySelector('.studio-reading-progress span');
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${max > 0 ? Math.min(100, window.scrollY / max * 100) : 0}%`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      const revealTargets = document.querySelectorAll('.studio-section, .studio-card');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealTargets.forEach((node) => node.classList.add('studio-reveal'));
+        const observer = new IntersectionObserver((entries, current) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); current.unobserve(entry.target); }
+        }), { threshold: 0.08 });
+        revealTargets.forEach((node) => observer.observe(node));
+      }
+      const sectionLinks = Array.from(document.querySelectorAll('.studio-nav a[href^="#"]'));
+      const setActiveSection = (id) => sectionLinks.forEach((link) => {
+        if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      sectionLinks.forEach((link) => link.addEventListener('click', () => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        setActiveSection(target.id);
+        target.classList.remove('studio-nav-arrive');
+        void target.offsetWidth;
+        target.classList.add('studio-nav-arrive');
+      }));
+      if ('IntersectionObserver' in window) {
+        const activeObserver = new IntersectionObserver((entries) => {
+          const current = entries.filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (current) setActiveSection(current.target.id);
+        }, { rootMargin: '-12% 0px -65% 0px', threshold: [0, .15, .35, .6] });
+        document.querySelectorAll('.studio-section[id], .studio-hero[id]').forEach((section) => activeObserver.observe(section));
+      }
+    })();
+  </script>
+  <script>
+    const put = (id, message, error = false) => { const node = document.getElementById(id); node.textContent = message; node.dataset.error = String(error); };
+    function exploreString() { const text = document.getElementById('explore-text').value; const index = Number(document.getElementById('explore-index').value), start = Number(document.getElementById('slice-start').value), end = Number(document.getElementById('slice-end').value); if (![index,start,end].every(Number.isInteger)) return put('explore-out','Index và slice cần là số nguyên.',true); const at = index < 0 ? text.length + index : index; const char = at < 0 || at >= text.length ? 'IndexError: index nằm ngoài chuỗi.' : `Ký tự tại index ${index}: “${text[at]}”`; put('explore-out', `Độ dài: ${text.length}\n${char}\nSlice [${start}:${end}]: “${text.slice(start,end)}”`); }
+    function checkPalindrome() { const raw = document.getElementById('palindrome-text').value; const clean = raw.toLowerCase().replace(/\s/g,''); if (!clean) return put('palindrome-out','Hãy nhập ít nhất một ký tự.',true); put('palindrome-out', `${clean === [...clean].reverse().join('') ? 'Đối xứng' : 'Không đối xứng'} sau khi bỏ khoảng trắng và chuyển chữ thường.`); }
+    function normalizeEmail() { const value = document.getElementById('email-text').value.trim().toLowerCase(); put('email-out', value.includes('@') ? value : 'Ví dụ chưa có ký tự @; hãy thử lại.', !value.includes('@')); }
+    function analyzeWords() { const raw = document.getElementById('words-text').value; const tokens = raw.toLowerCase().match(/[a-z0-9']+/g) || []; const exact = tokens.filter(w => w === 'python').length; put('words-out', `Số token: ${tokens.length}\nSố lần gặp đúng “python”: ${exact}\nChuẩn hóa khoảng trắng: ${raw.trim().split(/\s+/).join(' ')}`); }
+    function formatStudent() { const name = document.getElementById('student-name').value.trim(); const score = Number(document.getElementById('student-score').value); if (!name || !Number.isFinite(score) || score < 0 || score > 10) return put('student-out','Nhập tên và điểm hợp lệ trong khoảng 0–10.',true); put('student-out', `HỌC VIÊN: ${name}\nĐiểm số: ${score.toFixed(1)} / 10\nThông điệp: ${name}, tiếp tục phát huy!`); }
+    function renderProgress() { const raw = Number(document.getElementById('progress-value').value); if (!Number.isFinite(raw)) return put('progress-out','Hãy nhập một số phần trăm.',true); const pct = Math.max(0,Math.min(100,raw)); const filled = Math.round(pct/5); put('progress-out', `[${'█'.repeat(filled)}${'░'.repeat(20-filled)}] ${pct.toFixed(0)}%${raw !== pct ? ' (đã giới hạn về 0–100%)' : ''}`); }
+    function findTickets() { const text = document.getElementById('ticket-text').value; const matches = text.match(/PJ-\d{3}/g) || []; put('ticket-out', matches.length ? `Tìm thấy ${matches.length} mã: ${matches.join(', ')}` : 'Không tìm thấy mã đúng mẫu PJ- và 3 chữ số.'); }
+    function checkPatterns() { const text = document.getElementById('number-text').value, code = document.getElementById('week-code').value; const number = text.match(/\d+/); const valid = /^W\d{2}$/.test(code); put('pattern-out', `search số đầu tiên: ${number ? number[0] : 'không có'}\nfullmatch ${code}: ${valid ? 'hợp lệ theo pattern W + 2 chữ số' : 'không khớp W + 2 chữ số'}`); }
+    (() => { let timer; const content = document.querySelector('.studio-wrap'); const send = () => { clearTimeout(timer); timer = setTimeout(() => { const height = Math.ceil(content.getBoundingClientRect().bottom + window.scrollY); window.parent.postMessage({type:'python-journey-week04-height',height},window.location.origin); },80); }; new ResizeObserver(send).observe(content); window.addEventListener('load',send); window.addEventListener('resize',send); send(); })();
+  </script>
+</body>
+</html>

@@ -6,15 +6,7 @@ Chạy từ gốc repo: python weeks/week-03-conditionals/examples/04_predict_br
 
 def classify_score(score: float) -> str:
     """Dùng ngưỡng giả lập để học if/elif/else, KHÔNG phải quy chế học tập."""
-    if score < 0 or score > 10:
-        return "Không hợp lệ"
-    elif score >= 8:
-        return "Giỏi"
-    elif score >= 5:
-        return "Đạt"
-    else:
-        return "Cần luyện tập"
-
+if score < 0 or score > 10:
 
 # Dự đoán trên giấy trước khi chạy: Python xét từ trên xuống.
 for score in (-1, 0, 4.9, 5, 7.9, 8, 10, 11):

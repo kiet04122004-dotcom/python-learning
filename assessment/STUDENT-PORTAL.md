@@ -21,12 +21,16 @@ python -m assessment guide --week 02
 python -m assessment grade --week 01 --acknowledge-local-code
 ```
 
-**Week 02–08, 10–14 có checker bài sinh viên; không quy đổi thành điểm:**
+**Week 02–04 có thể chấm điểm tự luyện cho các exercises gốc; các tuần khác bên dưới vẫn chỉ tự kiểm, không quy đổi thành điểm:**
 
 ```bash
-python -m assessment selfcheck --week 02 --acknowledge-local-code
-python -m assessment selfcheck --week 02 --acknowledge-local-code --json-out .learner-output/week02.json
+python -m assessment grade --week 02 --acknowledge-local-code
+python -m assessment grade --week 03 --acknowledge-local-code
+python -m assessment grade --week 04 --acknowledge-local-code
+python -m assessment grade --week all --acknowledge-local-code
 ```
+
+Week 02–04 được tính riêng trên thang tự luyện /10; `all` chấm cả ba. Week 02 sinh HTML trong thư mục `assessment/core-exercises/reports/`; các JSON nằm trong `.learner-output/`. Lệnh `selfcheck` cũ vẫn dùng để kiểm phần practice.
 
 **Week 09** dùng rubric dự án và giảng viên duyệt; **Week 15** chỉ có checker readiness cơ học cần `--project` trỏ đúng thư mục capstone.
 
@@ -45,9 +49,9 @@ Báo cáo HTML ở `.learner-output/week02-journey.html`. Lệnh `selfcheck --we
 | Tuần | Nội dung | Lệnh AutoGrade | Phạm vi máy kiểm |
 |---|---|---|---|
 | [01](../weeks/week-01-hello-python/assessment/STUDENT-GUIDE.md) | Hello Python | `grade --week 01` | 11 tiêu chí, 5 điểm tự động |
-| [02](../weeks/week-02-variables-types/assessment/STUDENT-GUIDE.md) | Biến và kiểu | `autograde_w02.py --student` | 3 exercises gốc /10 tự luyện; `selfcheck --week 02` chỉ kiểm practice |
-| [03](../weeks/week-03-conditionals/assessment/STUDENT-GUIDE.md) | Điều kiện | `selfcheck --week 03` | Practice starter |
-| [04](../weeks/week-04-strings/assessment/STUDENT-GUIDE.md) | Chuỗi | `selfcheck --week 04` | Practice starter |
+| [02](../weeks/week-02-variables-types/assessment/STUDENT-GUIDE.md) | Biến và kiểu | `grade --week 02` | 3 exercises gốc /10 tự luyện; `selfcheck --week 02` chỉ kiểm practice |
+| [03](../weeks/week-03-conditionals/assessment/STUDENT-GUIDE.md) | Điều kiện | `grade --week 03` | Exercises gốc qua 11 tiêu chí /29 test case; selfcheck vẫn kiểm practice |
+| [04](../weeks/week-04-strings/assessment/STUDENT-GUIDE.md) | Chuỗi | `grade --week 04` | Exercises gốc qua 13 tiêu chí /14 test case; selfcheck vẫn kiểm practice |
 | [05](../weeks/week-05-lists-tuples/assessment/STUDENT-GUIDE.md) | List và tuple | `selfcheck --week 05` | Practice starter |
 | [06](../weeks/week-06-loops/assessment/STUDENT-GUIDE.md) | Vòng lặp | `selfcheck --week 06` | Practice starter |
 | [07](../weeks/week-07-functions/assessment/STUDENT-GUIDE.md) | Hàm | `selfcheck --week 07` | Practice starter |
@@ -64,7 +68,7 @@ Báo cáo HTML ở `.learner-output/week02-journey.html`. Lệnh `selfcheck --we
 
 - **Bài sinh viên:** `--starter`, `check_student.py`, `check_student_tests.py` hoặc `selfcheck` gọi trực tiếp checker sinh viên hiện có. PASS chỉ cho biết phần kiểm đã đạt.
 - **Bài giáo trình:** `--solutions`, `check_solutions.py`, `check_week.py` hay CI reference PASS không chứng minh em làm xong.
-- **Điểm:** Week 01 tự chấm 5 điểm máy + 5 điểm giảng viên. **Riêng Week 02** có [máy chấm ba file exercises gốc](../weeks/week-02-variables-types/assessment/core-exercises/README.md) với điểm **tự luyện /10**; khác với lệnh `selfcheck --week 02` cho practice trả `auto_score: null`. Các tuần khác dùng selfcheck chưa quy đổi điểm chính thức; mọi báo cáo giữ `official_score: null`.
+- **Điểm:** Week 01 tự chấm 5 điểm máy + 5 điểm giảng viên. Week 02–04 có grader exercises gốc riêng để tự luyện /10 mỗi tuần; khác với `selfcheck`, vốn chỉ kiểm practice và không tính điểm. Mọi báo cáo giữ `official_score: null`.
 - **Phạm vi:** các lab `practice/starter/` nhiều tuần là **bổ sung**, không thay bài `exercises/` gốc hay mini-project. Week 12/14 có checker sinh viên trực tiếp bài exercises; Week 15 chỉ readiness, không thay yêu cầu của `FINAL_PROJECT.md`.
 - **An toàn:** checker có thể import/chạy code sinh viên; timeout/subprocess không phải sandbox. Không tự động chạy bài nộp chưa tin cậy trên CI có secrets hay server production.
 

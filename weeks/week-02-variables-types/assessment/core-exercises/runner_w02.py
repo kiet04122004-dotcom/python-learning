@@ -35,7 +35,9 @@ def main() -> int:
         }
     finally:
         sys.stdin = prior_stdin
-    print(json.dumps(result, ensure_ascii=False))
+    # Keep the subprocess protocol ASCII-only so it also works on Windows
+    # terminals whose default stdout encoding cannot represent Vietnamese.
+    print(json.dumps(result, ensure_ascii=True))
     return 0
 
 

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Studio thực hành Python tuần 3: điều kiện, logic Boolean và kiểm tra dữ liệu đầu vào.">
+  <title>Tuần 03 · Conditionals Studio | Python Journey</title>
+  <link rel="stylesheet" href="../../week-studio.css?v=font-tabs-20261130">
+</head>
+<body class="week-studio-page">
+  <main class="studio-wrap">
+    <header class="studio-topbar studio-enter">
+      <div class="studio-page-label"><span class="studio-brand-dot" aria-hidden="true"></span>Python Journey · Week 03 Studio</div>
+    </header>
+    <nav class="studio-track-nav" aria-label="Chuyển giữa các tuần học">
+      <a href="../../week-02-variables-types/html/week02-journey.html"><b>W02</b> Biến &amp; kiểu</a>
+      <a href="#overview" aria-current="page"><b>W03</b> Điều kiện</a>
+      <a href="../../week-04-strings/html/week04-journey.html"><b>W04</b> Chuỗi &amp; regex</a>
+      <a href="../../../index.html#all-weeks" target="_top" data-all-weeks>Tất cả tuần ↗</a>
+    </nav>
+    <section class="studio-hero studio-enter" id="overview">
+      <div class="studio-eyebrow">Python Journey · Tuần 03 · Interactive Lab</div>
+      <h1>Biến điều kiện thành quyết định rõ ràng.</h1>
+      <p>Luyện thứ tự nhánh <code>if / elif / else</code>, kết hợp Boolean và kiểm tra dữ liệu trước khi chương trình xử lý.</p>
+      <div class="studio-metrics"><div class="studio-metric"><span>Chủ đề chính</span><strong>3</strong></div><div class="studio-metric"><span>Bài tập gốc</span><strong>03</strong></div><div class="studio-metric"><span>Thực hành</span><strong>Live</strong></div><div class="studio-metric"><span>Test cases</span><strong>29</strong></div></div>
+      <div class="studio-hero-accent" aria-hidden="true"></div>
+    </section>
+    <nav class="studio-nav" aria-label="Điều hướng nội dung tuần 3">
+      <a href="#overview" aria-current="location">Tổng quan</a><a href="#decision">if / elif</a><a href="#logic">Boolean</a><a href="#guards">Validation &amp; guards</a><a href="#resources">Tài liệu tuần</a>
+    </nav>
+
+    <section class="studio-section" id="decision">
+      <div class="studio-section-head"><div><span class="studio-kicker">01 · BRANCH ORDER</span><h2>if · elif · else</h2><p>Thử các mốc ranh giới để xem vì sao thứ tự điều kiện quan trọng.</p></div><a class="studio-code-link" href="../exercises/ex01_if_else.py" target="_blank" rel="noreferrer">Mở ex01_if_else.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Xếp loại điểm</span><span>01</span></div><h3>Điểm hợp lệ và thứ tự nhánh</h3><p>Nhập điểm 0–10. Giá trị ngoài khoảng được từ chối trước khi xếp loại.</p><label class="studio-field">Điểm kiểm tra<input id="score" type="number" min="-100" max="100" step="0.1" value="8"></label><button class="studio-back" type="button" onclick="gradeScore()">Phân loại điểm</button><output class="studio-output" id="score-out" aria-live="polite">Nhập điểm rồi chọn phân loại.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Năm nhuận</span><span>02</span></div><h3>Điều kiện chia hết</h3><p>Năm nhuận chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100.</p><label class="studio-field">Năm<input id="year" type="number" value="2024"></label><button class="studio-back" type="button" onclick="checkLeap()">Kiểm tra năm</button><output class="studio-output" id="year-out" aria-live="polite">Ví dụ: thử năm 1900 và 2000.</output></article>
+      </div>
+    </section>
+
+    <section class="studio-section" id="logic">
+      <div class="studio-section-head"><div><span class="studio-kicker">02 · BOOLEAN REASONING</span><h2>Kết hợp điều kiện</h2><p>Diễn đạt luật bằng comparison cùng <code>and</code>, <code>or</code> và <code>not</code>.</p></div><a class="studio-code-link" href="../exercises/ex02_logical.py" target="_blank" rel="noreferrer">Mở ex02_logical.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Điều kiện lái xe</span><span>03</span></div><h3>Tuổi + giấy phép + tỉnh táo</h3><p>Đủ 18 tuổi, có giấy phép và đang tỉnh táo mới đạt điều kiện trong bài.</p><div class="studio-fields"><label class="studio-field">Tuổi<input id="drive-age" type="number" value="18"></label><label class="studio-field">Có giấy phép?<select id="license"><option value="yes">Có</option><option value="no">Không</option></select></label><label class="studio-field">Đang tỉnh táo?<select id="alert"><option value="yes">Có</option><option value="no">Không</option></select></label></div><button class="studio-back" type="button" onclick="checkDrive()">Kiểm tra điều kiện</button><output class="studio-output" id="drive-out" aria-live="polite">Quy tắc logic được mô phỏng từ bài tuần 3.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Phân loại tam giác</span><span>04</span></div><h3>Validate trước khi phân loại</h3><p>Ba cạnh phải dương và tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.</p><div class="studio-fields"><label class="studio-field">Cạnh a<input id="side-a" type="number" min="0" value="3"></label><label class="studio-field">Cạnh b<input id="side-b" type="number" min="0" value="4"></label><label class="studio-field">Cạnh c<input id="side-c" type="number" min="0" value="5"></label></div><button class="studio-back" type="button" onclick="checkTriangle()">Phân loại tam giác</button><output class="studio-output" id="triangle-out" aria-live="polite">Nhập ba cạnh để bắt đầu.</output></article>
+      </div>
+    </section>
+
+    <section class="studio-section" id="guards">
+      <div class="studio-section-head"><div><span class="studio-kicker">03 · GUARD BEFORE DECISION</span><h2>Kiểm tra trước, xử lý sau</h2><p>Dùng guard clause để dữ liệu không hợp lệ dừng sớm, nhánh xử lý chính dễ đọc hơn.</p></div><a class="studio-code-link" href="../exercises/ex03_nested.py" target="_blank" rel="noreferrer">Mở ex03_nested.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">ATM · Guard clauses</span><span>05</span></div><h3>Mô phỏng rút tiền</h3><p>Kiểm tra số nguyên, số dư, số tiền và bội số 50.000 trước khi xác nhận.</p><div class="studio-fields"><label class="studio-field">Số dư (đồng)<input id="balance" type="number" step="50000" value="2000000"></label><label class="studio-field">Số tiền muốn rút<input id="withdraw" type="number" step="50000" value="500000"></label></div><button class="studio-back" type="button" onclick="checkAtm()">Thử giao dịch</button><output class="studio-output" id="atm-out" aria-live="polite">Thử số dư âm, rút quá số dư hoặc số tiền không chia hết cho 50.000.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">FizzBuzz</span><span>06</span></div><h3>Thứ tự kiểm tra chia hết</h3><p>Kiểm tra chia hết cho cả 3 và 5 trước, sau đó mới xét từng điều kiện.</p><label class="studio-field">Số nguyên<input id="fizz-number" type="number" value="15"></label><button class="studio-back" type="button" onclick="fizzBuzz()">Chạy FizzBuzz</button><output class="studio-output" id="fizz-out" aria-live="polite">Thử 3, 5 và 15.</output></article>
+      </div>
+      <p class="studio-note" style="margin-top:14px">BMI trong exercise chỉ dùng để luyện điều kiện và phân nhánh trong lớp học; đây không phải công cụ tư vấn sức khỏe.</p>
+    </section>
+
+    <section class="studio-section" id="resources">
+      <div class="studio-section-head"><div><span class="studio-kicker">KEEP LEARNING</span><h2>Tài liệu tuần 3</h2><p>Studio này bổ sung phần thực hành trực quan; bài tập và máy tự kiểm chính thức vẫn nằm trong thư mục tuần.</p></div></div>
+      <div class="studio-card"><div class="studio-grid"><a class="studio-code-link" href="../README.md">README · learning outcomes ↗</a><a class="studio-code-link" href="../notes.md">Ghi chú bài học ↗</a><a class="studio-code-link" href="../practice/README.md">Practice labs ↗</a><a class="studio-code-link" href="../checks/README.md">Machine check ↗</a><a class="studio-code-link" href="../mini-project/README.md">Decision Ticket ↗</a><a class="studio-code-link" href="../WORKED-EXAMPLES.md">Worked examples ↗</a></div></div>
+    </section>
+    <footer class="studio-footer"><span>Python Journey · Tuần 03</span><span>Đi từng bước: dự đoán → chạy → giải thích → thử input biên.</span><a class="studio-code-link" href="../exercises/">Mở thư mục exercises ↗</a></footer>
+  </main>
+  <script>
+    (() => {
+      const progress = document.querySelector('.studio-reading-progress span');
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${max > 0 ? Math.min(100, window.scrollY / max * 100) : 0}%`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      const revealTargets = document.querySelectorAll('.studio-section, .studio-card');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealTargets.forEach((node) => node.classList.add('studio-reveal'));
+        const observer = new IntersectionObserver((entries, current) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); current.unobserve(entry.target); }
+        }), { threshold: 0.08 });
+        revealTargets.forEach((node) => observer.observe(node));
+      }
+      const sectionLinks = Array.from(document.querySelectorAll('.studio-nav a[href^="#"]'));
+      const setActiveSection = (id) => sectionLinks.forEach((link) => {
+        if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      sectionLinks.forEach((link) => link.addEventListener('click', () => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        setActiveSection(target.id);
+        target.classList.remove('studio-nav-arrive');
+        void target.offsetWidth;
+        target.classList.add('studio-nav-arrive');
+      }));
+      if ('IntersectionObserver' in window) {
+        const activeObserver = new IntersectionObserver((entries) => {
+          const current = entries.filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (current) setActiveSection(current.target.id);
+        }, { rootMargin: '-12% 0px -65% 0px', threshold: [0, .15, .35, .6] });
+        document.querySelectorAll('.studio-section[id], .studio-hero[id]').forEach((section) => activeObserver.observe(section));
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const link = document.querySelector('[data-all-weeks]');
+      const nav = document.querySelector('.studio-track-nav');
+      const navLinks = nav.querySelectorAll('a[href]');
+      const indicator = document.createElement('span');
+      indicator.className = 'week-tab-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      nav.append(indicator);
+      const moveIndicator = (item) => {
+        if (!item) return;
+        indicator.style.width = `${item.offsetWidth}px`;
+        indicator.style.height = `${item.offsetHeight}px`;
+        indicator.style.transform = `translate(${item.offsetLeft}px,${item.offsetTop}px)`;
+      };
+      moveIndicator(nav.querySelector('a[aria-current="page"]'));
+      requestAnimationFrame(() => indicator.classList.add('is-ready'));
+      window.addEventListener('resize', () => moveIndicator(nav.querySelector('.week-nav-target') || nav.querySelector('a[aria-current="page"]')));
+      navLinks.forEach((item) => item.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        nav.querySelector('.week-nav-target')?.classList.remove('week-nav-target');
+        item.classList.add('week-nav-target');
+        moveIndicator(item);
+        const url = new URL(item.href, location.href);
+        if (item === link) {
+          event.preventDefault();
+          window.setTimeout(() => {
+            if (window.parent === window) location.href = url.href;
+            else window.parent.postMessage({ type: 'python-journey-show-all-weeks' }, window.location.origin);
+          }, 400);
+          return;
+        }
+        if (url.origin !== location.origin || url.pathname === location.pathname || url.hash) return;
+        event.preventDefault();
+        try { sessionStorage.setItem('python-journey-week-target', url.pathname); } catch (_) {}
+        window.setTimeout(() => { location.href = url.href; }, 400);
+      }));
+    })();
+  </script>
+  <script>
+    const put = (id, message, error = false) => { const node = document.getElementById(id); node.textContent = message; node.dataset.error = String(error); };
+    function gradeScore() { const n = Number(document.getElementById('score').value); if (!Number.isFinite(n) || n < 0 || n > 10) return put('score-out', 'Điểm không hợp lệ: cần nằm trong khoảng 0–10.', true); const label = n >= 9 ? 'Xuất sắc' : n >= 8 ? 'Giỏi' : n >= 6.5 ? 'Khá' : n >= 5 ? 'Trung bình' : 'Yếu'; put('score-out', `${n} điểm → ${label}. Thứ tự nhánh được kiểm tra từ ngưỡng cao xuống thấp.`); }
+    function checkLeap() { const y = Number(document.getElementById('year').value); if (!Number.isInteger(y) || y < 1) return put('year-out', 'Hãy nhập năm nguyên dương.', true); const leap = y % 400 === 0 || (y % 4 === 0 && y % 100 !== 0); put('year-out', `${y} ${leap ? 'là' : 'không phải'} năm nhuận.`); }
+    function checkDrive() { const age = Number(document.getElementById('drive-age').value); if (!Number.isInteger(age) || age < 0 || age > 120) return put('drive-out', 'Tuổi không hợp lệ: bài yêu cầu từ 0 đến 120.', true); const ok = age >= 18 && document.getElementById('license').value === 'yes' && document.getElementById('alert').value === 'yes'; put('drive-out', ok ? 'Đủ điều kiện lái xe theo quy tắc bài học.' : 'Chưa đủ điều kiện lái xe.'); }
+    function checkTriangle() { const sides = ['side-a','side-b','side-c'].map(id => Number(document.getElementById(id).value)); if (sides.some(n => !Number.isFinite(n) || n <= 0)) return put('triangle-out', 'Mỗi cạnh phải là số dương.', true); const [a,b,c] = sides; if (a+b<=c || a+c<=b || b+c<=a) return put('triangle-out', 'Ba cạnh này không tạo thành tam giác.', true); const kind = a===b && b===c ? 'tam giác đều' : a===b || a===c || b===c ? 'tam giác cân' : 'tam giác thường'; put('triangle-out', `Hợp lệ: ${kind}.`); }
+    function checkAtm() { const bal = Number(document.getElementById('balance').value), amount = Number(document.getElementById('withdraw').value); if (![bal,amount].every(Number.isInteger)) return put('atm-out', 'Số dư và số tiền phải là số nguyên.', true); if (bal < 0) return put('atm-out', 'Số dư không hợp lệ.', true); if (amount <= 0) return put('atm-out', 'Số tiền rút không hợp lệ.', true); if (amount > bal) return put('atm-out', 'Không đủ số dư.', true); if (amount % 50000 !== 0) return put('atm-out', 'Số tiền phải là bội số của 50.000 đồng.', true); put('atm-out', 'Giao dịch thành công theo mô phỏng bài học.'); }
+    function fizzBuzz() { const n = Number(document.getElementById('fizz-number').value); if (!Number.isInteger(n)) return put('fizz-out', 'Vui lòng nhập số nguyên.', true); put('fizz-out', n%3===0 && n%5===0 ? 'FizzBuzz' : n%3===0 ? 'Fizz' : n%5===0 ? 'Buzz' : String(n)); }
+    (() => { let timer; const content = document.querySelector('.studio-wrap'); const send = () => { clearTimeout(timer); timer = setTimeout(() => { const height = Math.ceil(content.getBoundingClientRect().bottom + window.scrollY); window.parent.postMessage({type:'python-journey-week03-height',height},window.location.origin); },80); }; new ResizeObserver(send).observe(content); window.addEventListener('load', send); window.addEventListener('resize', send); send(); })();
+  </script>
+</body>
+</html>

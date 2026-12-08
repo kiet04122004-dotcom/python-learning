@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Studio thực hành Python tuần 3: điều kiện, logic Boolean và kiểm tra dữ liệu đầu vào.">
+  <title>Tuần 03 · Conditionals Studio | Python Journey</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --studio-bg: #08111f;
+  --studio-surface: rgba(15, 23, 42, .82);
+  --studio-line: rgba(148, 163, 184, .17);
+  --studio-text: #e2e8f0;
+  --studio-muted: #9aa9bf;
+  --studio-accent: #22d3ee;
+  --studio-green: #34d399;
+}
+html[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+body {
+  margin: 0; min-height: 100vh; color: var(--studio-text);
+  background: radial-gradient(ellipse at 8% 0%, rgba(8, 145, 178, .16), transparent 34%),
+              radial-gradient(ellipse at 92% 8%, rgba(99, 102, 241, .16), transparent 32%), var(--studio-bg);
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  isolation: isolate;
+}
+body::before { content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; opacity: .24; background-image: linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, black, transparent 78%); }
+body::after { content: ""; position: fixed; z-index: -1; width: 30rem; height: 30rem; right: -12rem; bottom: -18rem; pointer-events: none; border-radius: 50%; background: rgba(34,211,238,.09); filter: blur(85px); }
+button, input, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.studio-wrap { width: min(100% - 32px, 1500px); max-width: 1500px; margin: 0 auto; padding: 16px 18px 60px; }
+.studio-topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 14px; padding: 10px 0; }
+.studio-page-label { display: inline-flex; align-items: center; gap: 8px; color: #f1f5f9; font-size: 15.2px; line-height: 1.6; font-weight: 800; letter-spacing: -.03em; }
+.studio-brand-dot { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; background: linear-gradient(135deg,#22d3ee,#34d399); box-shadow: 0 0 14px rgba(34,211,238,.4); }
+.studio-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.02em; }
+.studio-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(34,211,238,.45); border-radius: 14px; color: var(--studio-accent); background: rgba(8,145,178,.12); box-shadow: 0 0 28px rgba(34,211,238,.12); }
+.studio-brand small { display: block; color: var(--studio-muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.studio-back { border: 1px solid var(--studio-line); background: rgba(15,23,42,.8); padding: 9px 13px; border-radius: 12px; color: #cbd5e1; font-size: 12px; font-weight: 700; transition: .2s; }
+.studio-back:hover { border-color: rgba(34,211,238,.45); color: white; }
+.studio-track-nav { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 7px; margin: 0 0 16px; border: 1px solid var(--studio-line); border-radius: 15px; background: rgba(8,17,31,.62); scrollbar-width: thin; }
+.studio-track-nav a { position: relative; z-index: 1; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; color: var(--studio-muted); font-size: 11px; font-weight: 800; }
+.studio-track-nav a:hover { color: white; background: rgba(255,255,255,.06); border-color: var(--studio-line); }
+.studio-track-nav a[aria-current="page"] { color: #fff; border-color: transparent; background: transparent; box-shadow: none; }
+.studio-track-nav b { color: #b9c7da; font: 700 10px ui-monospace,monospace; }
+.studio-track-nav a[aria-current="page"] b { color: rgba(255,255,255,.82); }
+.studio-reading-progress { position: fixed; z-index: 30; inset: 0 0 auto; height: 3px; background: rgba(148,163,184,.1); }
+.studio-reading-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg,#22d3ee,#818cf8,#34d399); box-shadow: 0 0 14px rgba(34,211,238,.65); transition: width .08s linear; }
+.studio-nav { position: sticky; top: 10px; z-index: 10; display: flex; gap: 8px; overflow-x: auto; padding: 8px; margin: 16px 0 18px; border: 1px solid var(--studio-line); border-radius: 17px; background: #0b1525; }
+.studio-nav a { flex: 0 0 auto; padding: 8px 11px; border: 1px solid transparent; border-radius: 10px; color: var(--studio-muted); font-size: 11px; font-weight: 700; }
+.studio-nav a:hover, .studio-nav a:focus-visible { color: white; background: rgba(34,211,238,.12); outline: none; }
+.studio-nav a[aria-current="location"] { color: #fff; border-color: rgba(103,232,249,.72); background: linear-gradient(120deg,#0891b2,#4f46e5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(8,145,178,.38); }
+.studio-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 350px; padding: 32px; border: 1px solid rgba(34,211,238,.36); border-radius: 26px; background: linear-gradient(125deg,#0e7490 0%,#1e3a8a 54%,#312e81 100%); box-shadow: 0 22px 45px -18px rgba(30,58,138,.45); }
+.studio-hero::after { content: ""; position: absolute; z-index: -1; width: 440px; height: 440px; right: -160px; top: -250px; border-radius: 50%; background: rgba(34,211,238,.16); filter: blur(32px); }
+.studio-kicker { color: #67e8f9; font: 700 10px/1.4 ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; }
+.studio-hero h1 { max-width: 1120px; margin: 12px 0 6px; color: #f8fafc; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.2; letter-spacing: -.04em; }
+.studio-hero p { max-width: 740px; margin: 0; color: #dbeafe; font-size: clamp(13px, 1.5vw, 16px); }
+.studio-eyebrow { display: inline-flex; align-items: center; min-height: 32px; margin-bottom: 2px; padding: 5px 13px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #fff; background: rgba(255,255,255,.14); font-size: 12px; font-weight: 800; letter-spacing: .025em; text-transform: uppercase; }
+.studio-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; width: 100%; margin-top: 22px; }
+.studio-metric { padding: 14px 16px; border: 1px solid rgba(255,255,255,.18); border-radius: 15px; background: rgba(255,255,255,.12); backdrop-filter: blur(8px); }
+.studio-metric span { display: block; color: #cbd5e1; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.studio-metric strong { display: block; margin-top: 3px; color: white; font: 800 24px/1.6 ui-monospace, monospace; }
+.studio-hero-accent { height: 10px; margin-top: 16px; border-radius: 999px; background: linear-gradient(90deg,#34d399,#22d3ee); box-shadow: 0 0 16px rgba(34,211,238,.18); }
+.studio-section { margin-top: 28px; scroll-margin-top: 94px; }
+.studio-section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 2px 13px; }
+.studio-section h2 { margin: 0; font-size: clamp(21px, 3vw, 29px); letter-spacing: -.035em; color: #f8fafc; }
+.studio-section-head p { max-width: 670px; margin: 4px 0 0; color: var(--studio-muted); font-size: 12px; }
+.studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.studio-card { min-width: 0; padding: 18px; border: 1px solid var(--studio-line); border-radius: 19px; background: var(--studio-surface); box-shadow: 0 16px 44px rgba(2,8,23,.19); }
+.studio-card:hover { border-color: rgba(34,211,238,.34); }
+.studio-card:focus-within { border-color: rgba(34,211,238,.45); box-shadow: 0 0 0 3px rgba(34,211,238,.08),0 20px 50px rgba(2,8,23,.25); }
+.studio-card h3 { margin: 2px 0 5px; font-size: 16px; color: #f8fafc; }
+.studio-card p { margin: 0 0 14px; color: var(--studio-muted); font-size: 12px; }
+.studio-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.studio-badge { padding: 4px 8px; border-radius: 999px; background: rgba(34,211,238,.1); color: #67e8f9; font: 700 10px ui-monospace, monospace; }
+.studio-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.studio-field { display: grid; gap: 5px; color: #bac7d8; font-size: 10px; font-weight: 700; }
+.studio-field input, .studio-field select { min-width: 0; width: 100%; padding: 9px 10px; border: 1px solid #334155; border-radius: 10px; outline: none; color: #e2e8f0; background: #080f1b; font-size: 12px; }
+.studio-field input:focus, .studio-field select:focus { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.12); }
+.studio-output { min-height: 45px; margin-top: 11px; padding: 10px 12px; border: 1px solid rgba(52,211,153,.14); border-radius: 11px; background: #050b14; color: #6ee7b7; font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.studio-output[data-error="true"] { color: #fda4af; border-color: rgba(251,113,133,.25); }
+.studio-note { padding: 14px 16px; border: 1px solid rgba(251,191,36,.22); border-radius: 15px; color: #fde68a; background: rgba(120,53,15,.14); font-size: 11px; }
+.studio-code-link { color: #67e8f9; font-size: 11px; font-weight: 700; }
+.studio-code-link:hover { color: white; }
+.studio-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--studio-line); color: #8292a9; font-size: 10px; }
+.studio-enter, .studio-reveal, .studio-reveal.is-visible { opacity: 1; transform: none; }
+.studio-section.studio-nav-arrive, .studio-hero.studio-nav-arrive { animation: none; }
+/* Week 02 uses the same visual system while keeping its light/dark toggle. */
+.week02-page .wrap { width: min(100% - 32px, 1680px); padding-top: 16px; }
+.week02-page .topbar { position: sticky; top: 0; z-index: 20; padding: 10px 0; }
+.week02-page .tabs { position: sticky; top: 62px; z-index: 15; flex-wrap: wrap; overflow: visible; gap: 8px; padding: 8px; margin-bottom: 18px; border: 1px solid var(--studio-line); border-radius: 17px; background: #0b1525; }
+.week02-page .tab-btn { flex: 0 0 auto; gap: 6px; padding: 8px 11px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--studio-muted); font-size: 11px; font-weight: 700; }
+.week02-page .tab-btn:hover, .week02-page .tab-btn:focus-visible { border-color: var(--studio-line); background: rgba(34,211,238,.12); color: #fff; outline: none; }
+.week02-page .tab-btn.active { color: #fff; border-color: rgba(103,232,249,.72); background: linear-gradient(120deg,#0891b2,#4f46e5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(8,145,178,.38); }
+.week02-page .week02-switcher a span { margin-left: 4px; opacity: .8; font-size: 10px; }
+.week02-page .brand { letter-spacing: -.03em; }
+.week02-page .hero { min-height: 350px; border: 1px solid rgba(34,211,238,.22); background: linear-gradient(125deg,#0e7490 0%,#1e3a8a 54%,#312e81 100%); }
+.week02-page .hero::after { background: radial-gradient(circle,rgba(34,211,238,.34),transparent 70%); }
+.week02-page .stage,.week02-page .todo-card,.week02-page .notice,.week02-page .step-item,.week02-page .id-card { transition: none; }
+.week02-page .stage { border-radius: 22px; }
+.week02-page .todo-card:hover,.week02-page .step-item:hover { transform: none; border-color: rgba(34,211,238,.42); box-shadow: 0 18px 42px rgba(2,8,23,.2); }
+.week02-page .week02-switcher { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 7px; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+.week02-page .week02-switcher a { position: relative; z-index: 1; flex: 0 0 auto; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; color: var(--muted); font-size: 11px; font-weight: 800; text-decoration: none; }
+.week02-page .week02-switcher a:hover { border-color: var(--line); color: var(--ink); }
+.week02-page .week02-switcher a[aria-current="page"] { border-color: rgba(103,232,249,.72); background: linear-gradient(120deg,#0891b2,#4f46e5); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(8,145,178,.38); }
+.studio-track-nav { position: relative; }
+.studio-track-nav a[aria-current="page"], .studio-track-nav a.week-nav-target { position: relative; z-index: 1; color: #fff; border-color: transparent; background: transparent; box-shadow: none; }
+.week02-page .week02-switcher { position: relative; }
+.week02-page .week02-switcher a[aria-current="page"], .week02-page .week02-switcher a.week-nav-target { position: relative; z-index: 1; border-color: transparent; background: transparent; color: #fff; box-shadow: none; }
+.week-tab-indicator { position: absolute; z-index: 0; top: 0; left: 0; display: block; height: 34px; pointer-events: none; border: 1px solid rgba(103,232,249,.8); border-radius: 10px; background: linear-gradient(120deg,#0891b2,#4f46e5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(8,145,178,.38); transform: translate(0,0); }
+.week-tab-indicator.is-ready { transition: transform .38s cubic-bezier(.2,.75,.25,1), width .38s cubic-bezier(.2,.75,.25,1); }
+body.week02-page *, body.week-studio-page * { animation: none !important; transition: none !important; }
+body.week02-page .week-tab-indicator.is-ready, body.week-studio-page .week-tab-indicator.is-ready { transition: transform .38s cubic-bezier(.2,.75,.25,1), width .38s cubic-bezier(.2,.75,.25,1) !important; }
+html[data-theme="light"] body.week02-page { color: var(--ink); background: radial-gradient(circle at 12% 8%,rgba(37,99,235,.1),transparent 34%),radial-gradient(circle at 88% 12%,rgba(124,58,237,.1),transparent 34%),var(--bg); }
+html[data-theme="light"] body.week02-page::before,html[data-theme="light"] body.week02-page::after { opacity: 0; }
+html[data-theme="light"] body.week02-page .week02-switcher { background: rgba(255,255,255,.86); }
+html[data-theme="dark"] body.week02-page .week02-switcher { background: rgba(8,17,31,.68); border-color: rgba(148,163,184,.17); }
+html[data-theme="dark"] body.week02-page .week02-switcher a[aria-current="page"] { color: #fff; }
+html[data-theme="dark"] body.week02-page .hero { box-shadow: 0 28px 80px rgba(2,8,23,.4); }
+@media (max-width: 900px) { .studio-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 700px) { .studio-wrap { width: calc(100% - 22px); padding: 12px 11px 44px; } .studio-hero { min-height: 350px; padding: 22px 18px; } .studio-grid { grid-template-columns: 1fr; } .studio-metrics { grid-template-columns: 1fr; } .studio-topbar { align-items: flex-start; } .studio-section-head { align-items: flex-start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+</style>
+</head>
+<body class="week-studio-page">
+  <main class="studio-wrap">
+    <header class="studio-topbar studio-enter">
+      <div class="studio-page-label"><span class="studio-brand-dot" aria-hidden="true"></span>Python Journey · Week 03 Studio</div>
+    </header>
+    <nav class="studio-track-nav" aria-label="Hành trình Python 15 tuần"><a href="<?= ScriptApp.getService().getUrl() ?>#all-weeks" target="_top" data-all-weeks>← Hành trình Python · 15 tuần</a></nav>
+    <section class="studio-hero studio-enter" id="overview">
+      <div class="studio-eyebrow">Python Journey · Tuần 03 · Interactive Lab</div>
+      <h1>Biến điều kiện thành quyết định rõ ràng.</h1>
+      <p>Luyện thứ tự nhánh <code>if / elif / else</code>, kết hợp Boolean và kiểm tra dữ liệu trước khi chương trình xử lý.</p>
+      <div class="studio-metrics"><div class="studio-metric"><span>Chủ đề chính</span><strong>3</strong></div><div class="studio-metric"><span>Bài tập gốc</span><strong>03</strong></div><div class="studio-metric"><span>Thực hành</span><strong>Live</strong></div><div class="studio-metric"><span>Test cases</span><strong>29</strong></div></div>
+      <div class="studio-hero-accent" aria-hidden="true"></div>
+    </section>
+    <nav class="studio-nav" aria-label="Điều hướng nội dung tuần 3">
+      <a href="#overview" aria-current="location">Tổng quan</a><a href="#decision">if / elif</a><a href="#logic">Boolean</a><a href="#guards">Validation &amp; guards</a><a href="#resources">Tài liệu tuần</a>
+    </nav>
+
+    <section class="studio-section" id="decision">
+      <div class="studio-section-head"><div><span class="studio-kicker">01 · BRANCH ORDER</span><h2>if · elif · else</h2><p>Thử các mốc ranh giới để xem vì sao thứ tự điều kiện quan trọng.</p></div><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/exercises/ex01_if_else.py" target="_blank" rel="noreferrer">Mở ex01_if_else.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Xếp loại điểm</span><span>01</span></div><h3>Điểm hợp lệ và thứ tự nhánh</h3><p>Nhập điểm 0–10. Giá trị ngoài khoảng được từ chối trước khi xếp loại.</p><label class="studio-field">Điểm kiểm tra<input id="score" type="number" min="-100" max="100" step="0.1" value="8"></label><button class="studio-back" type="button" onclick="gradeScore()">Phân loại điểm</button><output class="studio-output" id="score-out" aria-live="polite">Nhập điểm rồi chọn phân loại.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Năm nhuận</span><span>02</span></div><h3>Điều kiện chia hết</h3><p>Năm nhuận chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100.</p><label class="studio-field">Năm<input id="year" type="number" value="2024"></label><button class="studio-back" type="button" onclick="checkLeap()">Kiểm tra năm</button><output class="studio-output" id="year-out" aria-live="polite">Ví dụ: thử năm 1900 và 2000.</output></article>
+      </div>
+    </section>
+
+    <section class="studio-section" id="logic">
+      <div class="studio-section-head"><div><span class="studio-kicker">02 · BOOLEAN REASONING</span><h2>Kết hợp điều kiện</h2><p>Diễn đạt luật bằng comparison cùng <code>and</code>, <code>or</code> và <code>not</code>.</p></div><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/exercises/ex02_logical.py" target="_blank" rel="noreferrer">Mở ex02_logical.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Điều kiện lái xe</span><span>03</span></div><h3>Tuổi + giấy phép + tỉnh táo</h3><p>Đủ 18 tuổi, có giấy phép và đang tỉnh táo mới đạt điều kiện trong bài.</p><div class="studio-fields"><label class="studio-field">Tuổi<input id="drive-age" type="number" value="18"></label><label class="studio-field">Có giấy phép?<select id="license"><option value="yes">Có</option><option value="no">Không</option></select></label><label class="studio-field">Đang tỉnh táo?<select id="alert"><option value="yes">Có</option><option value="no">Không</option></select></label></div><button class="studio-back" type="button" onclick="checkDrive()">Kiểm tra điều kiện</button><output class="studio-output" id="drive-out" aria-live="polite">Quy tắc logic được mô phỏng từ bài tuần 3.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">Phân loại tam giác</span><span>04</span></div><h3>Validate trước khi phân loại</h3><p>Ba cạnh phải dương và tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.</p><div class="studio-fields"><label class="studio-field">Cạnh a<input id="side-a" type="number" min="0" value="3"></label><label class="studio-field">Cạnh b<input id="side-b" type="number" min="0" value="4"></label><label class="studio-field">Cạnh c<input id="side-c" type="number" min="0" value="5"></label></div><button class="studio-back" type="button" onclick="checkTriangle()">Phân loại tam giác</button><output class="studio-output" id="triangle-out" aria-live="polite">Nhập ba cạnh để bắt đầu.</output></article>
+      </div>
+    </section>
+
+    <section class="studio-section" id="guards">
+      <div class="studio-section-head"><div><span class="studio-kicker">03 · GUARD BEFORE DECISION</span><h2>Kiểm tra trước, xử lý sau</h2><p>Dùng guard clause để dữ liệu không hợp lệ dừng sớm, nhánh xử lý chính dễ đọc hơn.</p></div><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/exercises/ex03_nested.py" target="_blank" rel="noreferrer">Mở ex03_nested.py ↗</a></div>
+      <div class="studio-grid">
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">ATM · Guard clauses</span><span>05</span></div><h3>Mô phỏng rút tiền</h3><p>Kiểm tra số nguyên, số dư, số tiền và bội số 50.000 trước khi xác nhận.</p><div class="studio-fields"><label class="studio-field">Số dư (đồng)<input id="balance" type="number" step="50000" value="2000000"></label><label class="studio-field">Số tiền muốn rút<input id="withdraw" type="number" step="50000" value="500000"></label></div><button class="studio-back" type="button" onclick="checkAtm()">Thử giao dịch</button><output class="studio-output" id="atm-out" aria-live="polite">Thử số dư âm, rút quá số dư hoặc số tiền không chia hết cho 50.000.</output></article>
+        <article class="studio-card"><div class="studio-card-top"><span class="studio-badge">FizzBuzz</span><span>06</span></div><h3>Thứ tự kiểm tra chia hết</h3><p>Kiểm tra chia hết cho cả 3 và 5 trước, sau đó mới xét từng điều kiện.</p><label class="studio-field">Số nguyên<input id="fizz-number" type="number" value="15"></label><button class="studio-back" type="button" onclick="fizzBuzz()">Chạy FizzBuzz</button><output class="studio-output" id="fizz-out" aria-live="polite">Thử 3, 5 và 15.</output></article>
+      </div>
+      <p class="studio-note" style="margin-top:14px">BMI trong exercise chỉ dùng để luyện điều kiện và phân nhánh trong lớp học; đây không phải công cụ tư vấn sức khỏe.</p>
+    </section>
+
+    <section class="studio-section" id="resources">
+      <div class="studio-section-head"><div><span class="studio-kicker">KEEP LEARNING</span><h2>Tài liệu tuần 3</h2><p>Studio này bổ sung phần thực hành trực quan; bài tập và máy tự kiểm chính thức vẫn nằm trong thư mục tuần.</p></div></div>
+      <div class="studio-card"><div class="studio-grid"><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/README.md" target="_blank" rel="noopener">README · learning outcomes ↗</a><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/notes.md" target="_blank" rel="noopener">Ghi chú bài học ↗</a><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/practice/README.md" target="_blank" rel="noopener">Practice labs ↗</a><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/checks/README.md" target="_blank" rel="noopener">Machine check ↗</a><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/mini-project/README.md" target="_blank" rel="noopener">Decision Ticket ↗</a><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/WORKED-EXAMPLES.md" target="_blank" rel="noopener">Worked examples ↗</a></div></div>
+    </section>
+    <footer class="studio-footer"><span>Python Journey · Tuần 03</span><span>Đi từng bước: dự đoán → chạy → giải thích → thử input biên.</span><a class="studio-code-link" href="https://github.com/CocAgent/python-journey/blob/main/weeks/week-03-conditionals/exercises" target="_blank" rel="noopener">Mở thư mục exercises ↗</a></footer>
+  </main>
+  <script>
+    (() => {
+      const progress = document.querySelector('.studio-reading-progress span');
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${max > 0 ? Math.min(100, window.scrollY / max * 100) : 0}%`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      const revealTargets = document.querySelectorAll('.studio-section, .studio-card');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealTargets.forEach((node) => node.classList.add('studio-reveal'));
+        const observer = new IntersectionObserver((entries, current) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); current.unobserve(entry.target); }
+        }), { threshold: 0.08 });
+        revealTargets.forEach((node) => observer.observe(node));
+      }
+      const sectionLinks = Array.from(document.querySelectorAll('.studio-nav a[href^="#"]'));
+      const setActiveSection = (id) => sectionLinks.forEach((link) => {
+        if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      sectionLinks.forEach((link) => link.addEventListener('click', () => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        setActiveSection(target.id);
+        target.classList.remove('studio-nav-arrive');
+        void target.offsetWidth;
+        target.classList.add('studio-nav-arrive');
+      }));
+      if ('IntersectionObserver' in window) {
+        const activeObserver = new IntersectionObserver((entries) => {
+          const current = entries.filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (current) setActiveSection(current.target.id);
+        }, { rootMargin: '-12% 0px -65% 0px', threshold: [0, .15, .35, .6] });
+        document.querySelectorAll('.studio-section[id], .studio-hero[id]').forEach((section) => activeObserver.observe(section));
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const link = document.querySelector('[data-all-weeks]');
+      const nav = document.querySelector('.studio-track-nav');
+      const navLinks = nav.querySelectorAll('a[href]');
+      const indicator = document.createElement('span');
+      indicator.className = 'week-tab-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      nav.append(indicator);
+      const moveIndicator = (item) => {
+        if (!item) return;
+        indicator.style.width = `${item.offsetWidth}px`;
+        indicator.style.height = `${item.offsetHeight}px`;
+        indicator.style.transform = `translate(${item.offsetLeft}px,${item.offsetTop}px)`;
+      };
+      moveIndicator(nav.querySelector('a[aria-current="page"]'));
+      requestAnimationFrame(() => indicator.classList.add('is-ready'));
+      window.addEventListener('resize', () => moveIndicator(nav.querySelector('.week-nav-target') || nav.querySelector('a[aria-current="page"]')));
+      navLinks.forEach((item) => item.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        nav.querySelector('.week-nav-target')?.classList.remove('week-nav-target');
+        item.classList.add('week-nav-target');
+        moveIndicator(item);
+        const url = new URL(item.href, location.href);
+        if (item === link) {
+          event.preventDefault();
+          window.setTimeout(() => {
+            if (window.parent === window) location.href = url.href;
+            else window.parent.postMessage({ type: 'python-journey-show-all-weeks' }, '*');
+          }, 400);
+          return;
+        }
+        if (url.origin !== location.origin || url.pathname === location.pathname || url.hash) return;
+        event.preventDefault();
+        try { sessionStorage.setItem('python-journey-week-target', url.pathname); } catch (_) {}
+        window.setTimeout(() => { location.href = url.href; }, 400);
+      }));
+    })();
+  </script>
+  <script>
+    const put = (id, message, error = false) => { const node = document.getElementById(id); node.textContent = message; node.dataset.error = String(error); };
+    function gradeScore() { const n = Number(document.getElementById('score').value); if (!Number.isFinite(n) || n < 0 || n > 10) return put('score-out', 'Điểm không hợp lệ: cần nằm trong khoảng 0–10.', true); const label = n >= 9 ? 'Xuất sắc' : n >= 8 ? 'Giỏi' : n >= 6.5 ? 'Khá' : n >= 5 ? 'Trung bình' : 'Yếu'; put('score-out', `${n} điểm → ${label}. Thứ tự nhánh được kiểm tra từ ngưỡng cao xuống thấp.`); }
+    function checkLeap() { const y = Number(document.getElementById('year').value); if (!Number.isInteger(y) || y < 1) return put('year-out', 'Hãy nhập năm nguyên dương.', true); const leap = y % 400 === 0 || (y % 4 === 0 && y % 100 !== 0); put('year-out', `${y} ${leap ? 'là' : 'không phải'} năm nhuận.`); }
+    function checkDrive() { const age = Number(document.getElementById('drive-age').value); if (!Number.isInteger(age) || age < 0 || age > 120) return put('drive-out', 'Tuổi không hợp lệ: bài yêu cầu từ 0 đến 120.', true); const ok = age >= 18 && document.getElementById('license').value === 'yes' && document.getElementById('alert').value === 'yes'; put('drive-out', ok ? 'Đủ điều kiện lái xe theo quy tắc bài học.' : 'Chưa đủ điều kiện lái xe.'); }
+    function checkTriangle() { const sides = ['side-a','side-b','side-c'].map(id => Number(document.getElementById(id).value)); if (sides.some(n => !Number.isFinite(n) || n <= 0)) return put('triangle-out', 'Mỗi cạnh phải là số dương.', true); const [a,b,c] = sides; if (a+b<=c || a+c<=b || b+c<=a) return put('triangle-out', 'Ba cạnh này không tạo thành tam giác.', true); const kind = a===b && b===c ? 'tam giác đều' : a===b || a===c || b===c ? 'tam giác cân' : 'tam giác thường'; put('triangle-out', `Hợp lệ: ${kind}.`); }
+    function checkAtm() { const bal = Number(document.getElementById('balance').value), amount = Number(document.getElementById('withdraw').value); if (![bal,amount].every(Number.isInteger)) return put('atm-out', 'Số dư và số tiền phải là số nguyên.', true); if (bal < 0) return put('atm-out', 'Số dư không hợp lệ.', true); if (amount <= 0) return put('atm-out', 'Số tiền rút không hợp lệ.', true); if (amount > bal) return put('atm-out', 'Không đủ số dư.', true); if (amount % 50000 !== 0) return put('atm-out', 'Số tiền phải là bội số của 50.000 đồng.', true); put('atm-out', 'Giao dịch thành công theo mô phỏng bài học.'); }
+    function fizzBuzz() { const n = Number(document.getElementById('fizz-number').value); if (!Number.isInteger(n)) return put('fizz-out', 'Vui lòng nhập số nguyên.', true); put('fizz-out', n%3===0 && n%5===0 ? 'FizzBuzz' : n%3===0 ? 'Fizz' : n%5===0 ? 'Buzz' : String(n)); }
+    (() => { let timer; const content = document.querySelector('.studio-wrap'); const send = () => { clearTimeout(timer); timer = setTimeout(() => { const height = Math.ceil(content.getBoundingClientRect().bottom + window.scrollY); window.parent.postMessage({type:'python-journey-week03-height',height},window.location.origin); },80); }; new ResizeObserver(send).observe(content); window.addEventListener('load', send); window.addEventListener('resize', send); send(); })();
+  </script>
+<script>
+(function () {
+  function report() {
+    parent.postMessage({ type: 'python-journey-frame-height', height: document.documentElement.scrollHeight }, '*');
+  }
+  window.addEventListener('load', report);
+  new ResizeObserver(report).observe(document.body);
+})();
+</script>
+</body>
+</html>
