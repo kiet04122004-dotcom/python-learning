@@ -6,7 +6,6 @@ import posixpath
 import re
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "apps-script"
 SCRIPT_URL = "<?= ScriptApp.getService().getUrl() ?>"
@@ -94,7 +93,7 @@ def build_studios() -> None:
     for number, source in STUDIOS.items():
         html = read(source)
         html = html.replace(
-            f'../../week-studio.css?v=font-tabs-20261130',
+            '../../week-studio.css?v=font-tabs-20261130',
             "data-gas-inline-styles",
         )
         html = html.replace(
